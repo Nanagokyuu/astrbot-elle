@@ -1,0 +1,25 @@
+# Fictional Demo Persona Configuration (Public Showcase Example)
+persona:
+  id: claire-demo
+  display_name: "克莱尔"
+  aliases: ["克莱尔", "Claire"]
+  age: 16
+  city: "Paris"
+  timezone: "Europe/Paris"
+
+schedule:
+  awake_start_hour: 9
+  awake_end_hour: 23
+  quiet_group_ambient_cap: 0
+
+safety:
+  mode: "zero_regex_semantic_guard"
+  inbound_judge_model: "deepseek-flash"
+  outbound_judge_model: "deepseek-flash"
+  short_greeting_bypass_chars: 4
+
+proactive:
+  single_source_authority: "elle_core"
+  forbid_stateless_fallback_when_sourced: true
+  timestamped_writeback: true
+  group_join_paraphrase_guard_sec: 180

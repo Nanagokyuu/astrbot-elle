@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Elle Space — Claire's independent space for ongoing projects, field notes, curated gallery, and daily journal." />
+  <link rel="canonical" href="https://space.example.com/" />
+  <meta name="color-scheme" content="light dark" />
+  <title>克莱尔的独立空间 · Elle Space</title>
+  <style>
+    @font-face {
+      font-family: "Pinyon Script";
+      src: url("/api/public/font/pinyon-script.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("/api/public/font/cormorant-garamond-italic.woff2") format("woff2");
+      font-weight: 500;
+      font-style: italic;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light dark;
+      --bg: #eef4fc;
+      --paper: #fcfdff;
+      --paper-glass: rgba(255, 255, 255, 0.62);
+      --glass-ring: inset 1px 1px 0 rgba(255, 255, 255, 0.92), inset -1px -1px 0 rgba(255, 255, 255, 0.30);
+      --text: #1c263b;
+      --muted: #5a6882;
+      --line: rgba(255, 255, 255, 0.55);
+      --accent: #3b82e6;
+      --accent-hover: #2563c7;
+      --on-accent: #ffffff;
+      --tint: #e5edf9;
+      --hero: #edf2fb;
+      --gold: #b4925a;
+      --glow: rgba(180, 146, 90, 0.14);
+      --success: #346652;
+      --error: #a13c4b;
+      --shadow: 0 12px 32px rgba(28, 38, 59, 0.07);
+      --script: "Pinyon Script", "Snell Roundhand", cursive;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #101522;
+        --paper: #171f33;
+        --paper-glass: rgba(18, 26, 46, 0.58);
+        --glass-ring: inset 1px 1px 0 rgba(190, 215, 255, 0.08), inset -1px -1px 0 rgba(190, 215, 255, 0.02);
+        --text: #eaeef7;
+        --muted: #96a4c2;
+        --line: rgba(180, 205, 245, 0.08);
+        --accent: #8fb0ef;
+        --accent-hover: #b3cbf7;
+        --on-accent: #101522;
+        --tint: #1e2943;
+        --hero: #182136;
+        --gold: #d5b47a;
+        --glow: rgba(143, 176, 239, 0.10);
+        --success: #95d5b2;
+        --error: #f3a5ad;
+        --shadow: 0 14px 38px rgba(4, 8, 18, 0.42);
+      }
+    }
+    html[data-theme="dark"] {
+      --bg: #101522;
+      --paper: #171f33;
+      --paper-glass: rgba(18, 26, 46, 0.58);
+      --glass-ring: inset 1px 1px 0 rgba(190, 215, 255, 0.08), inset -1px -1px 0 rgba(190, 215, 255, 0.02);
+      --text: #eaeef7;
+      --muted: #96a4c2;
+      --line: rgba(180, 205, 245, 0.08);
+      --accent: #8fb0ef;
+      --accent-hover: #b3cbf7;
+      --on-accent: #101522;
+      --tint: #1e2943;
+      --hero: #182136;
+      --gold: #d5b47a;
+      --glow: rgba(143, 176, 239, 0.10);
+      --success: #95d5b2;
+      --error: #f3a5ad;
+      --shadow: 0 14px 38px rgba(4, 8, 18, 0.42);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(46rem 30rem at 82% -4%, rgba(92, 174, 255, 0.20), transparent 68%),
+        radial-gradient(38rem 26rem at 10% 38%, rgba(180, 146, 90, 0.09), transparent 70%),
+        radial-gradient(rgba(60, 89, 153, 0.055) 0.6px, transparent 0.7px);
+      background-size: 100% 100%, 100% 100%, 6px 6px;
+      color: var(--text);
+      font: 15px/1.72 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 { font-family: var(--serif); line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 4.8vw, 3.8rem); }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
+    h3 { font-size: 1.03rem; line-height: 1.45; overflow-wrap: anywhere; }
+    button, input { font: inherit; }
+    button, a { touch-action: manipulation; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hidden { display: none !important; }
+    .muted { font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+    .body-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .button {
+      min-height: 36px;
+      padding: 5px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--text);
+      font-size: .88rem;
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .button:hover { background: var(--tint); border-color: var(--accent); }
+    .primary {
+      background: linear-gradient(135deg, rgba(76, 150, 242, 0.86), rgba(52, 114, 214, 0.84));
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.44);
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.54), 0 8px 22px rgba(52, 114, 214, 0.24);
+    }
+    .primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .button:disabled { cursor: wait; opacity: .65; }
+    .message { color: var(--error); font-size: .85rem; }
+    .message:empty { margin: 0; }
+
+    .shell { max-width: 1140px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 44px); }
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 25;
+      width: min(1140px, calc(100% - 32px));
+      margin: 12px auto 0;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 28%, transparent);
+      backdrop-filter: blur(10px) saturate(195%);
+      -webkit-backdrop-filter: blur(10px) saturate(195%);
+      box-shadow: var(--glass-ring), 0 12px 34px rgba(28, 38, 59, 0.10);
+      overflow: hidden;
+    }
+    html.lg-optics .topbar {
+      backdrop-filter: url(#lg-refract) blur(2.5px) saturate(200%);
+      -webkit-backdrop-filter: url(#lg-refract) blur(2.5px) saturate(200%);
+    }
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.85), rgba(110, 195, 255, 0.35) 35%, rgba(255, 195, 235, 0.24) 68%, rgba(255, 255, 255, 0.65));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    html[data-theme="dark"] .topbar::before {
+      background: linear-gradient(125deg, rgba(190, 218, 255, 0.18), rgba(110, 180, 255, 0.11) 40%, rgba(175, 160, 255, 0.08) 72%, rgba(190, 218, 255, 0.10));
+    }
+    html[data-theme="dark"] .hero::after {
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 15%), rgba(160, 200, 255, 0.07), transparent 46%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .topbar::before {
+        background: linear-gradient(125deg, rgba(190, 218, 255, 0.18), rgba(110, 180, 255, 0.11) 40%, rgba(175, 160, 255, 0.08) 72%, rgba(190, 218, 255, 0.10));
+      }
+      :root:not([data-theme="light"]) .hero::after {
+        background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 15%), rgba(160, 200, 255, 0.07), transparent 46%);
+      }
+    }
+    @media (max-width: 720px) {
+      .topbar { width: calc(100% - 20px); border-radius: 22px; top: 8px; margin-top: 8px; overflow: visible; }
+    }
+    .topbar-inner { min-height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding-block: 10px; }
+    .topbar-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .brand-seal {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: var(--tint);
+      color: var(--accent);
+      font-family: var(--script);
+      font-size: 22px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      padding: 5px 4px 0 0;
+    }
+    .brand-copy strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      line-height: 1.15;
+    }
+    .brand-copy small {
+      display: block;
+      margin-top: 2px;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .home-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      padding: 5px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-glass);
+      box-shadow: var(--glass-ring), 0 4px 12px rgba(28, 38, 59, 0.06);
+      transition: transform .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .home-back:hover { transform: translateY(-1px); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+    .login-view { min-height: 100svh; display: grid; place-items: center; padding: 24px 18px; }
+    .login-panel {
+      width: min(100%, 840px);
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .login-intro, .hero {
+      background: radial-gradient(ellipse at 95% 8%, var(--glow), transparent 64%), var(--hero);
+    }
+    .login-intro {
+      display: grid;
+      align-content: space-between;
+      gap: 40px;
+      padding: clamp(26px, 5vw, 52px);
+      border-inline-end: 1px solid var(--line);
+    }
+    .login-intro h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+    .login-form { align-self: center; display: grid; gap: 14px; padding: clamp(24px, 4.6vw, 48px); }
+    .login-form h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .login-form label { font-size: .86rem; }
+    .login-form input {
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .login-form input::placeholder { color: var(--muted); }
+    .login-form .primary { min-height: 46px; }
+
+    main { padding-block: clamp(24px, 4vw, 44px) 72px; }
+    main > section + section { margin-top: clamp(38px, 5vw, 60px); padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 228px;
+      align-items: center;
+      gap: 20px 32px;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: radial-gradient(ellipse at 92% 10%, var(--glow), transparent 58%), var(--paper-glass);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      box-shadow: var(--shadow), var(--glass-ring);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 15%), rgba(255, 255, 255, 0.22), transparent 46%);
+      pointer-events: none;
+    }
+    .hero-main { display: grid; gap: 12px; min-width: 0; position: relative; z-index: 1; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .82rem; letter-spacing: .06em; }
+    @keyframes aqua-pulse {
+      0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+      50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 8%, transparent); }
+    }
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, var(--accent) 62%, var(--accent-hover));
+      animation: aqua-pulse 2.6s ease-in-out infinite;
+    }
+    .hero-sign {
+      margin: 0;
+      font-family: var(--script);
+      font-size: clamp(22px, 2.5vw, 29px);
+      line-height: 1.25;
+      color: var(--accent);
+    }
+    .hero-portrait {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 7px 10px;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--tint);
+    }
+    .hero-portrait figcaption {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--serif);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-portrait { display: none; }
+    }
+    .clock { font-variant-numeric: tabular-nums; }
+    .focus { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .focus span:first-child { color: var(--accent); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+    .focus strong { font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .section-kicker span {
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+    .section-heading { margin-bottom: 0; font-weight: 500; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
+    .nav-link {
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .18s ease, border-color .18s ease;
+    }
+    .nav-link:hover { color: var(--text); border-bottom-color: var(--line); }
+    .nav-link[aria-current="page"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      min-height: 32px;
+      padding: 4px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-glass);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: var(--glass-ring);
+      color: var(--muted);
+      font-size: .84rem;
+      cursor: pointer;
+      transition: transform .16s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .chip:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--text); transform: translateY(-1px); }
+    .chip.active {
+      background: color-mix(in srgb, var(--accent) 22%, var(--paper-glass));
+      color: var(--accent-hover);
+      border-color: color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.6));
+      font-weight: 600;
+      box-shadow: var(--glass-ring), 0 4px 14px rgba(59, 130, 230, 0.16);
+    }
+    html[data-theme="dark"] .chip.active { color: #e2eeff; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .chip.active { color: #e2eeff; }
+    }
+    .load-more-wrap { margin-top: 22px; display: flex; justify-content: center; }
+    .quest-box {
+      margin-bottom: 20px;
+      padding: clamp(16px, 2.5vw, 24px);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
+    }
+    .quest-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quest-box input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .quest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .pw-dialog {
+      width: min(100vw - 32px, 400px);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .pw-dialog::backdrop { background: rgba(10, 14, 24, 0.72); backdrop-filter: blur(4px); }
+    .pw-form { display: grid; gap: 12px; }
+    .pw-form input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .threads-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .thread-pill {
+      padding: 4px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--tint);
+      color: var(--accent);
+      font-size: .83rem;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 16px;
+      margin-block: 22px 30px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar .section-nav { margin-block: 0; }
+    .search-inline { display: flex; gap: 6px; align-items: center; }
+    .search-inline input {
+      width: min(220px, 52vw);
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--text);
+      font-size: .86rem;
+    }
+    .profiles-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: .85rem;
+    }
+    .profile-item strong { color: var(--accent); margin-right: 6px; text-transform: uppercase; font-size: .78rem; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .project-actions .button { min-height: 32px; padding: 3px 10px; font-size: .82rem; }
+    .findings-box { font-size: .84rem; color: var(--muted); }
+    .findings-box summary { cursor: pointer; color: var(--accent); }
+    .findings-box ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+    .gallery-search {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .gallery-search input {
+      width: min(280px, 100%);
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--text);
+      font-size: .88rem;
+    }
+    .preview-caption {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      font-size: .88rem;
+    }
+    .search-group { margin-top: 22px; }
+    .search-group h3 { margin-bottom: 12px; color: var(--muted); font-size: .95rem; }
+    @media (max-width: 580px) { .quest-row { grid-template-columns: 1fr; } }
+    .content-grid { display: grid; gap: 16px; }
+    .project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+    .note-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr)); }
+    .card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(28, 38, 59, 0.05), var(--glass-ring);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .project, .note { display: grid; align-content: start; gap: 12px; padding: clamp(17px, 2.5vw, 24px); }
+    .project-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 12px; }
+    .progress-number { color: var(--accent); font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .progress {
+      display: block;
+      width: 100%;
+      height: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-glass);
+      box-shadow: inset 0 1px 2px rgba(28, 38, 59, 0.08);
+      overflow: hidden;
+      accent-color: var(--accent);
+    }
+    .progress::-webkit-progress-bar { background: transparent; border-radius: 999px; }
+    .progress::-webkit-progress-value {
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.82), rgba(59, 130, 230, 0.92));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .progress::-moz-progress-bar {
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.82), rgba(59, 130, 230, 0.92));
+    }
+    .project-meta, .note-meta, .sources { display: flex; flex-wrap: wrap; gap: 5px 12px; align-items: baseline; }
+    .done { color: var(--success); }
+    .note .body-text, .entry .body-text { max-width: 68ch; line-height: 1.85; }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 8px; }
+    .thumbs img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
+    .gallery-card { overflow: hidden; padding: 8px 8px 0; }
+    .gallery-card:hover { transform: translateY(-2px); }
+    .gallery-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; background: var(--tint); }
+    .gallery-card figcaption { padding: 10px 4px 12px; font-size: .84rem; overflow-wrap: anywhere; }
+    .gallery-card figcaption p { margin-top: 3px; }
+    .image-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: var(--tint);
+      cursor: zoom-in;
+    }
+    .image-trigger:focus-visible { outline-offset: -3px; }
+    .thumbs .image-trigger { border-radius: 8px; }
+    .image-preview {
+      width: max-content;
+      min-width: min(20rem, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .image-preview::backdrop { background: rgba(10, 14, 24, 0.78); backdrop-filter: blur(4px); }
+    body:has(.image-preview[open]) { overflow: hidden; }
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .preview-stage { display: grid; place-items: center; min-height: 5rem; background: var(--bg); }
+    .preview-stage img {
+      display: block;
+      max-width: min(100%, calc(100vw - 34px));
+      max-height: calc(100dvh - 96px);
+      object-fit: contain;
+    }
+    .preview-error { padding: 14px; }
+    .diary-list { display: grid; gap: 12px; }
+    .entry { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 8px 20px; padding: clamp(17px, 3vw, 26px); }
+    .entry-date { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .entry-content { display: grid; gap: 8px; }
+    .entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; }
+    .empty { grid-column: 1 / -1; padding: 17px; border: 1px dashed var(--line); border-radius: 12px; }
+    .load-status { margin-block: 14px; }
+
+    @media (max-width: 580px) {
+      .login-panel, .entry { grid-template-columns: 1fr; }
+      .login-intro { gap: 18px; border-inline-end: none; border-bottom: 1px solid var(--line); }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .topbar-actions .button {
+      min-height: 34px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper-glass);
+      backdrop-filter: blur(14px) saturate(175%);
+      -webkit-backdrop-filter: blur(14px) saturate(175%);
+      box-shadow: var(--glass-ring), 0 4px 12px rgba(28, 38, 59, 0.06);
+      font-size: .82rem;
+    }
+    .topbar-actions .button:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    #themeBtn {
+      width: 34px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+    }
+    #langSelect {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 5px 28px 5px 13px !important;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6882' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center,
+        var(--paper-glass) !important;
+    }
+    html[data-theme="dark"] #langSelect {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2396a4c2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center,
+        var(--paper-glass) !important;
+    }
+    html.lg-optics .chip.active,
+    html.lg-optics .primary {
+      backdrop-filter: url(#lg-refract) blur(2px) saturate(195%);
+      -webkit-backdrop-filter: url(#lg-refract) blur(2px) saturate(195%);
+    }
+    .more-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper-glass);
+      color: var(--muted);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .more-btn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--text); }
+    @media (max-width: 720px) {
+      .topbar-inner { min-height: 60px; padding-block: 6px; flex-wrap: nowrap; }
+      .more-btn { display: inline-grid; place-items: center; flex-shrink: 0; }
+      .topbar-actions {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        min-width: 172px;
+        padding: 10px;
+        border-radius: 18px;
+        border: 1px solid var(--glass-edge);
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(22px) saturate(185%);
+        -webkit-backdrop-filter: blur(22px) saturate(185%);
+        box-shadow: var(--shadow), var(--glass-ring);
+        opacity: 0;
+        transform: translateY(-6px) scale(.96);
+        transform-origin: top right;
+        pointer-events: none;
+        transition: opacity .18s cubic-bezier(.2,.8,.2,1), transform .18s cubic-bezier(.2,.8,.2,1);
+      }
+      .topbar-actions.is-open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+      .topbar-actions .button,
+      .topbar-actions #langSelect,
+      .topbar-actions #themeBtn {
+        width: 100%;
+        min-height: 36px;
+        border-radius: 12px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:fixed;width:0;height:0;pointer-events:none">
+    <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="lg-disp-img" result="dispMap" preserveAspectRatio="none" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="26" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+      <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+      <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="18" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+      <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
+      <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG" />
+      <feBlend in="chanRG" in2="chanB" mode="screen" />
+    </filter>
+  </svg>
+  <header id="topbar" class="topbar">
+    <div class="shell topbar-inner">
+      <div class="topbar-left">
+        <button id="wordmarkBtn" class="wordmark" type="button" aria-label="Elle Space">
+          <span class="brand-seal">É</span>
+          <span class="brand-copy">
+            <strong>Elle Space</strong>
+            <small>Atelier Claire · Paris 4e</small>
+          </span>
+        </button>
+        <a class="home-back" href="https://example.com" data-i18n="back_home">← 主页</a>
+      </div>
+      <button id="moreMenuBtn" class="more-btn" type="button" aria-label="More options" aria-expanded="false" aria-controls="moreMenuPopover">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="2"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="19" cy="12" r="2"/>
+        </svg>
+      </button>
+      <div id="moreMenuPopover" class="topbar-actions">
+        <select id="langSelect" class="button" style="min-height:36px;padding:4px 8px;font-size:.82rem;" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <button id="themeBtn" class="button" type="button" title="切换浅色/深色模式" aria-label="切换浅色/深色模式">◐</button>
+        <button id="refreshBtn" class="button" type="button" data-i18n="btn_refresh">刷新</button>
+        <button id="pwBtn" class="button hidden" type="button" data-i18n="btn_pw">改密</button>
+        <button id="logoutBtn" class="button hidden" type="button" data-i18n="btn_logout">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="shell">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="hero-meta muted">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <time id="clock" class="clock"></time>
+          <span id="weather" class="hidden"></span>
+          <span id="healthMeta" class="hidden"></span>
+        </div>
+        <h1 data-i18n="space_h1">克莱尔的独立空间</h1>
+        <p class="hero-sign">Claire Moreau (Demo Persona)</p>
+        <p id="focus" class="focus hidden"><span data-i18n="lbl_now">此刻</span><strong id="focusLabel"></strong></p>
+        <p id="bodyState" class="focus hidden"><span data-i18n="lbl_state">状态</span><span id="bodyStateText"></span></p>
+      </div>
+      <figure class="hero-portrait">
+        <img src="/api/public/asset/portrait" alt="Claire" onerror="this.closest('figure').style.display='none'" />
+        <figcaption><span>Elle Space</span><span>Paris 4e</span></figcaption>
+      </figure>
+    </div>
+    <div class="nav-bar">
+      <nav class="section-nav" aria-label="空间栏目">
+        <a class="nav-link" data-route="overview" href="#/" data-i18n="nav_overview">概览</a>
+        <a class="nav-link" data-route="projects" href="#/projects" data-i18n="nav_projects">项目</a>
+        <a class="nav-link" data-route="notes" href="#/notes" data-i18n="nav_notes">笔记</a>
+        <a class="nav-link" data-route="gallery" href="#/gallery" data-i18n="nav_gallery">图廊</a>
+        <a id="surfNavLink" class="nav-link hidden" data-route="surf" href="#/surf" data-i18n="nav_surf">足迹</a>
+        <a class="nav-link" data-route="diary" href="#/diary" data-i18n="nav_diary">手账</a>
+      </nav>
+      <form id="globalSearchForm" class="search-inline">
+        <input id="globalSearchInput" type="search" placeholder="搜画师、笔记、日记…" data-i18n-ph="ph_global_search" aria-label="全站搜索" />
+        <button class="button" type="submit" style="min-height:36px;padding:4px 12px;font-size:.86rem;" data-i18n="btn_search">搜索</button>
+      </form>
+    </div>
+    <p id="loadStatus" class="load-status muted hidden" role="status"></p>
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker"><span>01</span> PROJETS</div>
+          <h2 id="projectsTitle" class="section-heading" data-i18n="sec_projects">正在推进的事</h2>
+        </div>
+        <a id="projectsMore" class="muted" href="#/projects" data-i18n="more_all">查看全部 →</a>
+      </div>
+      <form id="questForm" class="quest-box hidden">
+        <div class="muted" data-i18n="quest_hint">丢一个想让克莱尔在后台自己去查的线索或链接</div>
+        <div class="quest-row">
+          <input id="questTitle" type="text" placeholder="标题（可选，自动提炼）" data-i18n-ph="ph_quest_title" maxlength="60" />
+          <input id="questUrl" type="url" placeholder="相关链接（可选，支持 X / B站 / 网页）" data-i18n-ph="ph_quest_url" maxlength="500" />
+        </div>
+        <input id="questGoal" type="text" placeholder="想追踪或弄清楚的事（例如：帮我留意某个画师/活动的新动态）" data-i18n-ph="ph_quest_goal" maxlength="240" />
+        <div class="quest-actions">
+          <button id="questSubmitBtn" class="button primary" type="submit" data-i18n="btn_quest_submit">交给后台去查</button>
+          <span id="questMsg" class="muted"></span>
+        </div>
+      </form>
+      <div id="projectsFilters" class="filters hidden"></div>
+      <div id="projectsGrid" class="content-grid project-grid"></div>
+    </section>
+    <section id="notes" aria-labelledby="notesTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker"><span>02</span> NOTES</div>
+          <h2 id="notesTitle" class="section-heading" data-i18n="sec_notes">审美志与探索笔记</h2>
+        </div>
+        <a id="notesMore" class="muted" href="#/notes" data-i18n="more_all">查看全部 →</a>
+      </div>
+      <div id="notesFilters" class="filters hidden"></div>
+      <div id="artifactsGrid" class="content-grid note-grid"></div>
+    </section>
+    <section id="gallery" aria-labelledby="galleryTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker"><span>03</span> GALERIE</div>
+          <h2 id="galleryTitle" class="section-heading" data-i18n="sec_gallery">精选收藏图廊</h2>
+        </div>
+        <a id="galleryMore" class="muted" href="#/gallery" data-i18n="more_all">查看全部 →</a>
+      </div>
+      <form id="gallerySearchForm" class="gallery-search hidden">
+        <input id="gallerySearchInput" type="search" placeholder="按画师 @handle 或批注筛选图廊…" data-i18n-ph="ph_gallery_search" />
+        <button class="button" type="submit" style="min-height:36px;padding:4px 12px;font-size:.86rem;" data-i18n="btn_filter">筛选</button>
+      </form>
+      <div id="galleryFilters" class="filters hidden"></div>
+      <div id="galleryGrid" class="content-grid gallery-grid"></div>
+      <div id="galleryLoadMoreWrap" class="load-more-wrap hidden">
+        <button id="galleryLoadMore" class="button" type="button" data-i18n="btn_load_more">加载更多</button>
+      </div>
+    </section>
+    <section id="surf" class="hidden" aria-labelledby="surfTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker"><span>04</span> SURFS</div>
+          <h2 id="surfTitle" class="section-heading" data-i18n="sec_surf">冲浪足迹与蹲坑动态</h2>
+        </div>
+      </div>
+      <div id="surfThreads" class="threads-strip hidden"></div>
+      <div id="surfFilters" class="filters hidden"></div>
+      <div id="surfList" class="diary-list"></div>
+      <div id="surfLoadMoreWrap" class="load-more-wrap hidden">
+        <button id="surfLoadMore" class="button" type="button" data-i18n="btn_load_more">加载更多</button>
+      </div>
+    </section>
+    <section id="search" class="hidden" aria-labelledby="searchTitle">
+      <div class="section-head">
+        <h2 id="searchTitle" class="section-heading" data-i18n="sec_search">全站检索结果</h2>
+        <a class="muted" href="#/" data-i18n="back_overview">返回概览</a>
+      </div>
+      <div id="searchResults"></div>
+    </section>
+    <section id="diary" aria-labelledby="diaryTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker"><span>05</span> JOURNAL</div>
+          <h2 id="diaryTitle" class="section-heading" data-i18n="sec_diary">每日生活手账</h2>
+        </div>
+        <a id="diaryMore" class="muted" href="#/diary" data-i18n="more_all">查看全部 →</a>
+      </div>
+      <div id="diaryList" class="diary-list"></div>
+      <div id="diaryLoadMoreWrap" class="load-more-wrap hidden">
+        <button id="diaryLoadMore" class="button" type="button" data-i18n="btn_load_more">加载更多</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="loginDialog" class="pw-dialog" aria-label="Sign in">
+    <form id="loginForm" class="pw-form">
+      <h2 style="font-size:1.25rem;" data-i18n="dlg_login_title">登录独立空间</h2>
+      <input id="userInput" type="text" value="elle" placeholder="账号" data-i18n-ph="ph_user" autocomplete="username" required />
+      <input id="pwInput" type="password" placeholder="输入密码" data-i18n-ph="ph_pw" autocomplete="current-password" required />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="closeLoginDialog" class="button" type="button" data-i18n="btn_cancel">取消</button>
+        <button id="loginBtn" class="button primary" type="submit" data-i18n="btn_confirm">确认</button>
+      </div>
+      <p id="loginErr" class="message" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="pwDialog" class="pw-dialog" aria-label="Change password">
+    <form id="pwForm" class="pw-form">
+      <h2 style="font-size:1.25rem;" data-i18n="dlg_pw_title">修改访问密码</h2>
+      <input id="oldPwInput" type="password" placeholder="当前密码" data-i18n-ph="ph_old_pw" autocomplete="current-password" required />
+      <input id="newPwInput" type="password" placeholder="新密码（至少 4 位）" data-i18n-ph="ph_new_pw" autocomplete="new-password" minlength="4" required />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="closePwDialog" class="button" type="button" data-i18n="btn_cancel">取消</button>
+        <button id="savePwBtn" class="button primary" type="submit" data-i18n="btn_save">保存</button>
+      </div>
+      <p id="pwMsg" class="message" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="imagePreview" class="image-preview" aria-label="Image preview">
+    <div class="preview-toolbar">
+      <button id="prevPreview" class="button" type="button" data-i18n="btn_prev">← 上一张</button>
+      <button id="nextPreview" class="button" type="button" data-i18n="btn_next">下一张 →</button>
+      <a id="openOriginal" target="_blank" rel="noopener" data-i18n="btn_open_orig">打开原图</a>
+      <button id="closePreview" class="button" type="button" autofocus data-i18n="btn_close">关闭</button>
+    </div>
+    <div class="preview-stage">
+      <img id="previewImage" alt="" />
+      <p id="previewError" class="preview-error message hidden" role="status" data-i18n="err_preview">图片加载失败，请尝试打开原图。</p>
+    </div>
+    <div id="previewCaption" class="preview-caption hidden">
+      <div>
+        <strong id="previewAuthor"></strong>
+        <span id="previewNote" class="muted" style="margin-left:8px;"></span>
+      </div>
+      <a id="previewPostUrl" target="_blank" rel="noreferrer" class="hidden" data-i18n="btn_view_post">查看原帖 ↗</a>
+    </div>
+  </dialog>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[c]);
+    let _currentSpaceLang = "zh";
+    function _t(key) {
+      const d = _SPACE_I18N[_currentSpaceLang] || _SPACE_I18N.en;
+      return d[key] != null ? d[key] : (_SPACE_I18N.zh[key] || key);
+    }
+    let clockTimer;
+    let isFullMode = false;
+
+    function applyAuthUi(authenticated) {
+      isFullMode = Boolean(authenticated);
+      $("pwBtn").classList.toggle("hidden", !isFullMode);
+      $("logoutBtn").classList.toggle("hidden", !isFullMode);
+      $("surfNavLink").classList.toggle("hidden", !isFullMode);
+      if (!isFullMode) $("healthMeta").classList.add("hidden");
+    }
+
+    function startClock() {
+      clearInterval(clockTimer);
+      const tick = () => {
+        const now = new Date();
+        $("clock").dateTime = now.toISOString();
+        const locale = _t("clock_locale");
+        const fmt = new Intl.DateTimeFormat(locale, {
+          timeZone: "Europe/Paris", month: "short", day: "numeric", weekday: "short",
+          hour: "2-digit", minute: "2-digit", hour12: false,
+        });
+        $("clock").textContent = _t("clock_prefix") + fmt.format(now);
+      };
+      tick();
+      clockTimer = setInterval(tick, 1000);
+    }
+
+    async function checkSession() {
+      startClock();
+      try {
+        const response = await fetch("/api/session");
+        const data = response.ok ? await response.json() : {authenticated: false};
+        applyAuthUi(Boolean(data.authenticated));
+      } catch {
+        applyAuthUi(false);
+      }
+      await loadSpace();
+    }
+
+    async function login(event) {
+      event.preventDefault();
+      $("loginErr").textContent = "";
+      $("loginBtn").disabled = true;
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            username: ($("userInput").value || "elle").trim(),
+            password: $("pwInput").value,
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+          $("loginErr").textContent = data.error || _t("err_login");
+          return;
+        }
+        $("loginForm").reset();
+        $("userInput").value = "elle";
+        $("loginDialog").close();
+        routeState.overviewData = null;
+        routeState.healthChecked = false;
+        await checkSession();
+      } catch {
+        $("loginErr").textContent = _t("err_network");
+      } finally {
+        $("loginBtn").disabled = false;
+      }
+    }
+
+    async function logout() {
+      $("logoutBtn").disabled = true;
+      try {
+        await fetch("/api/logout", {method: "POST"});
+        applyAuthUi(false);
+        routeState.overviewData = null;
+        routeState.healthChecked = false;
+        if (parseRoute() === "surf") location.hash = "#/";
+        else await loadSpace();
+      } catch {
+        setLoadStatus(_t("err_logout"));
+      } finally {
+        $("logoutBtn").disabled = false;
+      }
+    }
+
+    function setLoadStatus(message) {
+      $("loadStatus").textContent = message;
+      $("loadStatus").classList.toggle("hidden", !message);
+    }
+
+    function renderList(id, html, emptyMessage) {
+      $(id).innerHTML = html.join("") || `<p class="empty muted">${emptyMessage}</p>`;
+    }
+
+    function renderProject(project, showActions = false) {
+      const progress = Math.max(0, Math.min(100, Number(project.progress_pct) || 0));
+      const status = _t("st_" + project.status) || project.status;
+      const kindLabel = _t("kind_" + project.kind) || project.kind;
+      const findings = Array.isArray(project.findings) ? project.findings : [];
+      const canControl = showActions && !["completed", "archived"].includes(project.status);
+      const cluesLabel = _t("clues_tpl").replace("{n}", String(findings.length));
+      return `<article class="card project">
+        <div class="project-top">
+          <h3>${esc(project.title)}</h3>
+          <span class="progress-number">${progress}%</span>
+        </div>
+        <progress class="progress" value="${progress}" max="100" aria-label="progress"></progress>
+        <p class="body-text">${esc(project.goal_text)}</p>
+        ${findings.length ? `<details class="findings-box"><summary>${esc(cluesLabel)}</summary><ul>${findings.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></details>` : ""}
+        <div class="project-meta muted">
+          <span class="${project.status === "completed" ? "done" : ""}">${esc(status)}</span>
+          <span>${esc(kindLabel)}</span>
+        </div>
+        ${canControl ? `<div class="project-actions">
+          <button type="button" class="button" data-action="advance" data-key="${esc(project.project_key)}">${esc(_t("btn_advance"))}</button>
+          <button type="button" class="button" data-action="archive" data-key="${esc(project.project_key)}">${esc(_t("btn_archive"))}</button>
+        </div>` : ""}
+      </article>`;
+    }
+
+    function formatAuthorHandle(handle) {
+      const name = String(handle ?? "").trim().replace(/^@+/, "").trimStart();
+      return name ? `@${name}` : "";
+    }
+
+    function renderImage(image) {
+      const author = esc(formatAuthorHandle(image.author_handle));
+      const note = esc(image.ella_note || "");
+      const postUrl = esc(/^https?:\/\//i.test(image.post_url || "") ? image.post_url : "");
+      const label = author ? `${author}` : "image";
+      return `<button type="button" class="image-trigger" aria-label="${label}" aria-haspopup="dialog" data-author="${author}" data-note="${note}" data-post-url="${postUrl}">
+        <img src="${esc(image.media_url)}" alt="${author}" loading="lazy" />
+      </button>`;
+    }
+
+    function renderNote(note) {
+      const links = (note.source_urls || []).filter((url) => /^https?:\/\//i.test(url));
+      const artType = _t("art_" + note.artifact_type) || note.artifact_type;
+      return `<article class="card note">
+        <div class="note-meta muted"><time>${esc(note.day_key)}</time><span>${esc(artType)}</span></div>
+        <h3>${esc(note.title)}</h3>
+        <p class="body-text">${esc(note.body_markdown)}</p>
+        ${note.media_items?.length ? `<div class="thumbs">${note.media_items.map(renderImage).join("")}</div>` : ""}
+        ${links.length ? `<div class="sources muted">${links.map((url, index) =>
+          `<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(_t("lbl_source"))}${links.length > 1 ? " " + (index + 1) : ""}</a>`).join("")}</div>` : ""}
+      </article>`;
+    }
+
+    function renderGalleryItem(image) {
+      const author = esc(formatAuthorHandle(image.author_handle));
+      return `<figure class="card gallery-card">
+        ${renderImage(image)}
+        ${author || image.ella_note ? `<figcaption>
+          ${author ? `<strong>${author}</strong>` : ""}
+          ${image.ella_note ? `<p class="muted">${esc(image.ella_note)}</p>` : ""}
+        </figcaption>` : ""}
+      </figure>`;
+    }
+
+    function renderEntry(entry) {
+      return `<article class="card entry">
+        <time class="entry-date">${esc(entry.day)}</time>
+        <div class="entry-content">
+          <div class="entry-heading"><h3>${entry.title}</h3><span class="muted">${esc(entry.label)}</span></div>
+          <p class="body-text">${esc(entry.body)}</p>
+          ${entry.continuity ? `<p class="muted">${esc(_t("lbl_bedtime"))}${esc(entry.continuity)}</p>` : ""}
+        </div>
+      </article>`;
+    }
+
+    const routeState = {
+      route: "overview",
+      projectFilter: "all",
+      noteFilter: "all",
+      galleryCategory: "",
+      galleryQuery: "",
+      galleryItems: [],
+      galleryCategories: [],
+      galleryHasMore: false,
+      surfPlatform: "",
+      surfItems: [],
+      surfPlatforms: [],
+      surfHasMore: false,
+      diaryEntries: [],
+      diaryOffset: 0,
+      diaryHasMore: false,
+      overviewData: null,
+      healthChecked: false,
+    };
+
+    function parseRoute() {
+      const raw = (location.hash || "#/").replace(/^#\/?/, "").split("?")[0].trim();
+      if (raw === "surf" && !isFullMode) return "overview";
+      return ["projects", "notes", "gallery", "surf", "diary", "search"].includes(raw) ? raw : "overview";
+    }
+
+    function parseSearchQuery() {
+      const qPart = (location.hash || "").split("?")[1] || "";
+      return new URLSearchParams(qPart).get("q") || "";
+    }
+
+    function updateNavAndSections(route) {
+      document.querySelectorAll(".nav-link").forEach((el) => {
+        if (el.dataset.route === route) el.setAttribute("aria-current", "page");
+        else el.removeAttribute("aria-current");
+      });
+      const isOverview = route === "overview";
+      $("projects").classList.toggle("hidden", !isOverview && route !== "projects");
+      $("notes").classList.toggle("hidden", !isOverview && route !== "notes");
+      $("gallery").classList.toggle("hidden", !isOverview && route !== "gallery");
+      $("surf").classList.toggle("hidden", route !== "surf");
+      $("search").classList.toggle("hidden", route !== "search");
+      $("diary").classList.toggle("hidden", !isOverview && route !== "diary");
+
+      $("projectsMore").classList.toggle("hidden", !isOverview);
+      $("notesMore").classList.toggle("hidden", !isOverview);
+      $("galleryMore").classList.toggle("hidden", !isOverview);
+      $("diaryMore").classList.toggle("hidden", !isOverview);
+
+      $("questForm").classList.toggle("hidden", !isFullMode || route !== "projects");
+      $("projectsFilters").classList.toggle("hidden", route !== "projects");
+      $("notesFilters").classList.toggle("hidden", route !== "notes");
+      $("gallerySearchForm").classList.toggle("hidden", route !== "gallery");
+      $("galleryFilters").classList.toggle("hidden", route !== "gallery");
+      $("surfFilters").classList.toggle("hidden", route !== "surf");
+      $("galleryLoadMoreWrap").classList.toggle("hidden", route !== "gallery" || !routeState.galleryHasMore);
+      $("surfLoadMoreWrap").classList.toggle("hidden", route !== "surf" || !routeState.surfHasMore);
+      $("diaryLoadMoreWrap").classList.toggle("hidden", route !== "diary" || !routeState.diaryHasMore);
+    }
+
+    function mergeDiaryEntries(diaries, episodes) {
+      const entries = [
+        ...(diaries || []).map((entry) => ({
+          day: entry.day_key, title: _t("lbl_diary"), label: entry.mood || _t("lbl_daily"),
+          body: entry.body, continuity: entry.continuity,
+        })),
+        ...(episodes || []).map((entry) => ({
+          day: entry.day_key, title: _t("lbl_lifelog"), label: entry.last_period, body: entry.narrative_text,
+        })),
+      ];
+      entries.sort((a, b) => (b.day || "").localeCompare(a.day || ""));
+      return entries;
+    }
+
+    function renderFilterChips(containerId, options, activeKey, onPick) {
+      const el = $(containerId);
+      el.innerHTML = options.map((opt) =>
+        `<button type="button" class="chip ${opt.key === activeKey ? "active" : ""}" data-key="${esc(opt.key)}">${esc(opt.label)}</button>`
+      ).join("");
+      el.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => onPick(btn.dataset.key || ""));
+      });
+    }
+
+    function renderOverview(data) {
+      const weather = data.clock?.paris_weather;
+      $("weather").textContent = weather || "";
+      $("weather").classList.toggle("hidden", !weather);
+      const focus = data.current_focus?.label;
+      $("focusLabel").textContent = focus || "";
+      $("focus").classList.toggle("hidden", !focus);
+      const cs = isFullMode ? data.companion_state : null;
+      const bodyBits = [];
+      if (cs?.mood_desc) bodyBits.push(cs.mood_desc);
+      if (typeof cs?.energy === "number") bodyBits.push(`${_t("lbl_energy")} ${cs.energy}`);
+      if (cs?.cycle) bodyBits.push(`${_t("lbl_cycle")}${cs.cycle}`);
+      const bodyText = bodyBits.join(" · ");
+      $("bodyStateText").textContent = bodyText;
+      $("bodyState").classList.toggle("hidden", !bodyText);
+
+      const activeProjects = (data.projects || []).filter((p) => !["completed", "archived"].includes(p.status));
+      const shownProjects = (activeProjects.length ? activeProjects : (data.projects || [])).slice(0, 3);
+      renderList("projectsGrid", shownProjects.map((p) => renderProject(p, false)), _t("empty_projects"));
+      renderList("artifactsGrid", (data.artifacts || []).slice(0, 2).map(renderNote), _t("empty_notes"));
+      renderList("galleryGrid", (data.gallery || []).slice(0, 6).map(renderGalleryItem), _t("empty_gallery"));
+      renderList("diaryList", mergeDiaryEntries(data.diaries, data.episodes).slice(0, 2).map(renderEntry), _t("empty_diary"));
+    }
+
+    async function loadProjectsPage() {
+      const r = await fetch("/api/space/projects?limit=60");
+      if (r.status === 401) { location.reload(); return; }
+      const { items = [] } = await r.json();
+      const apply = () => {
+        const f = routeState.projectFilter;
+        const filtered = items.filter((p) => {
+          if (f === "active") return !["completed", "archived"].includes(p.status);
+          if (f === "completed") return p.status === "completed";
+          if (f === "archived") return p.status === "archived";
+          if (f === "aesthetic_zine" || f === "interest_quest") return p.kind === f;
+          return p.status !== "archived";
+        });
+        renderFilterChips("projectsFilters", [
+          {key: "all", label: _t("flt_all")},
+          {key: "active", label: _t("st_active")},
+          {key: "completed", label: _t("st_completed")},
+          {key: "aesthetic_zine", label: _t("kind_aesthetic_zine")},
+          {key: "interest_quest", label: _t("kind_interest_quest")},
+          {key: "archived", label: _t("st_archived")},
+        ], f, (k) => { routeState.projectFilter = k; apply(); });
+        renderList("projectsGrid", filtered.map((p) => renderProject(p, isFullMode)), _t("empty_projects"));
+      };
+      apply();
+    }
+
+    async function loadNotesPage() {
+      const r = await fetch("/api/space/artifacts?limit=50");
+      if (r.status === 401) { location.reload(); return; }
+      const { items = [] } = await r.json();
+      const apply = () => {
+        const f = routeState.noteFilter;
+        const filtered = items.filter((a) => f === "all" || a.artifact_type === f);
+        renderFilterChips("notesFilters", [
+          {key: "all", label: _t("flt_all")},
+          {key: "zine_issue", label: _t("art_zine_issue")},
+          {key: "research_note", label: _t("art_research_note")},
+          {key: "artist_radar", label: _t("art_artist_radar")},
+        ], f, (k) => { routeState.noteFilter = k; apply(); });
+        renderList("artifactsGrid", filtered.map(renderNote), _t("empty_notes"));
+      };
+      apply();
+    }
+
+    async function loadGalleryPage(append = false) {
+      const offset = append ? routeState.galleryItems.length : 0;
+      const cat = routeState.galleryCategory;
+      const q = routeState.galleryQuery;
+      $("gallerySearchInput").value = q;
+      const r = await fetch(`/api/space/gallery?offset=${offset}&limit=24&category=${encodeURIComponent(cat)}&q=${encodeURIComponent(q)}`);
+      if (r.status === 401) { location.reload(); return; }
+      const data = await r.json();
+      routeState.galleryItems = append ? [...routeState.galleryItems, ...(data.items || [])] : (data.items || []);
+      routeState.galleryCategories = data.categories || [];
+      routeState.galleryHasMore = Boolean(data.has_more);
+
+      const catLabel = (c) => ({ meme: _t("cat_meme"), illustration: _t("cat_illustration"), photo: _t("cat_photo") }[c] || c);
+      const chips = [
+        {key: "", label: _t("flt_all")},
+        ...routeState.galleryCategories.map((c) => ({key: c, label: catLabel(c)})),
+      ];
+      renderFilterChips("galleryFilters", chips, cat, (k) => {
+        routeState.galleryCategory = k;
+        loadGalleryPage(false);
+      });
+      renderList("galleryGrid", routeState.galleryItems.map(renderGalleryItem), _t("empty_gallery"));
+      $("galleryLoadMoreWrap").classList.toggle("hidden", routeState.route !== "gallery" || !routeState.galleryHasMore);
+    }
+
+    async function loadSearchPage() {
+      const q = parseSearchQuery();
+      $("globalSearchInput").value = q;
+      $("searchTitle").textContent = q ? `${_t("sec_search")} · ${q}` : _t("sec_search");
+      if (!q) {
+        $("searchResults").innerHTML = `<p class="empty muted">${esc(_t("ph_global_search"))}</p>`;
+        return;
+      }
+      const r = await fetch(`/api/space/search?q=${encodeURIComponent(q)}`);
+      if (r.status === 401) { location.reload(); return; }
+      const d = await r.json();
+      const blocks = [];
+      if (d.projects?.length) {
+        blocks.push(`<div class="search-group"><h3>${esc(_t("nav_projects"))} (${d.projects.length})</h3><div class="content-grid project-grid">${d.projects.map((p) => renderProject(p, isFullMode)).join("")}</div></div>`);
+      }
+      if (d.artifacts?.length) {
+        blocks.push(`<div class="search-group"><h3>${esc(_t("nav_notes"))} (${d.artifacts.length})</h3><div class="content-grid note-grid">${d.artifacts.map(renderNote).join("")}</div></div>`);
+      }
+      if (d.gallery?.length) {
+        blocks.push(`<div class="search-group"><h3>${esc(_t("nav_gallery"))} (${d.gallery.length})</h3><div class="content-grid gallery-grid">${d.gallery.map(renderGalleryItem).join("")}</div></div>`);
+      }
+      if (isFullMode && d.surf?.length) {
+        blocks.push(`<div class="search-group"><h3>${esc(_t("nav_surf"))} (${d.surf.length})</h3><div class="diary-list">${d.surf.map(renderSurfItem).join("")}</div></div>`);
+      }
+      if (d.diaries?.length) {
+        const entries = mergeDiaryEntries(d.diaries, []);
+        blocks.push(`<div class="search-group"><h3>${esc(_t("lbl_diary"))} (${d.diaries.length})</h3><div class="diary-list">${entries.map(renderEntry).join("")}</div></div>`);
+      }
+      $("searchResults").innerHTML = blocks.join("") || `<p class="empty muted">${esc(_t("empty_search"))}</p>`;
+    }
+
+    function renderSurfItem(item) {
+      const hasUrl = /^https?:\/\//i.test(item.item_url || "");
+      return `<article class="card entry">
+        <time class="entry-date">${esc(item.day_key)}</time>
+        <div class="entry-content">
+          <div class="entry-heading">
+            <h3>${esc(item.platform)}</h3>
+            ${hasUrl ? `<a class="muted" href="${esc(item.item_url)}" target="_blank" rel="noreferrer">${esc(_t("lbl_orig_link"))}</a>` : ""}
+          </div>
+          <p class="body-text">${esc(item.summary_text)}</p>
+        </div>
+      </article>`;
+    }
+
+    async function loadSurfPage(append = false) {
+      const offset = append ? routeState.surfItems.length : 0;
+      const plat = routeState.surfPlatform;
+      const r = await fetch(`/api/space/surf?offset=${offset}&limit=24&platform=${encodeURIComponent(plat)}`);
+      if (r.status === 401) { location.reload(); return; }
+      const data = await r.json();
+      routeState.surfItems = append ? [...routeState.surfItems, ...(data.items || [])] : (data.items || []);
+      routeState.surfPlatforms = data.platforms || [];
+      routeState.surfHasMore = Boolean(data.has_more);
+
+      const threads = data.threads || [];
+      $("surfThreads").innerHTML = threads.map((t) =>
+        `<span class="thread-pill" title="${esc(t.summary_text)}">${esc(t.title)}</span>`
+      ).join("");
+      $("surfThreads").classList.toggle("hidden", !threads.length);
+
+      const chips = [{key: "", label: _t("flt_all")}, ...routeState.surfPlatforms.map((p) => ({key: p, label: p}))];
+      renderFilterChips("surfFilters", chips, plat, (k) => {
+        routeState.surfPlatform = k;
+        loadSurfPage(false);
+      });
+      renderList("surfList", routeState.surfItems.map(renderSurfItem), _t("empty_surf"));
+      $("surfLoadMoreWrap").classList.toggle("hidden", routeState.route !== "surf" || !routeState.surfHasMore);
+    }
+
+    async function loadDiaryPage(append = false) {
+      const offset = append ? routeState.diaryOffset : 0;
+      const r = await fetch(`/api/space/diary?offset=${offset}&limit=15`);
+      if (r.status === 401) { location.reload(); return; }
+      const data = await r.json();
+      const batch = mergeDiaryEntries(data.diaries, data.episodes);
+      routeState.diaryEntries = append ? [...routeState.diaryEntries, ...batch] : batch;
+      routeState.diaryOffset = offset + 15;
+      routeState.diaryHasMore = Boolean(data.has_more);
+      renderList("diaryList", routeState.diaryEntries.map(renderEntry), _t("empty_diary"));
+      $("diaryLoadMoreWrap").classList.toggle("hidden", routeState.route !== "diary" || !routeState.diaryHasMore);
+    }
+
+    async function loadSpace() {
+      $("refreshBtn").disabled = true;
+      setLoadStatus(_t("loading_space"));
+      const route = parseRoute();
+      routeState.route = route;
+      updateNavAndSections(route);
+      try {
+        if (!routeState.overviewData || route === "overview") {
+          const response = await fetch("/api/space?view=overview");
+          if (response.status === 401) { location.reload(); return; }
+          if (!response.ok) throw new Error("space");
+          routeState.overviewData = await response.json();
+          renderOverview(routeState.overviewData);
+        } else {
+          renderOverview(routeState.overviewData);
+        }
+        if (route === "projects") await loadProjectsPage();
+        else if (route === "notes") await loadNotesPage();
+        else if (route === "gallery") await loadGalleryPage(false);
+        else if (route === "surf" && isFullMode) await loadSurfPage(false);
+        else if (route === "diary") await loadDiaryPage(false);
+        else if (route === "search") await loadSearchPage();
+        if (isFullMode && !routeState.healthChecked) {
+          routeState.healthChecked = true;
+          fetch("/api/space/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
+            if (!h || !h.cookies) return;
+            const missing = [];
+            if (!h.cookies.bilibili?.present) missing.push("Bilibili");
+            if (!h.cookies.qzone?.present) missing.push("QZone");
+            if (!h.cookies.x_profile?.present) missing.push("X");
+            if (missing.length) {
+              $("healthMeta").textContent = `${_t("lbl_pending_login")}${missing.join(", ")}`;
+              $("healthMeta").classList.remove("hidden");
+            } else {
+              $("healthMeta").classList.add("hidden");
+            }
+          }).catch(() => {});
+        }
+        updateNavAndSections(route);
+        setLoadStatus("");
+      } catch {
+        setLoadStatus(_t("err_load_space"));
+      } finally {
+        $("refreshBtn").disabled = false;
+      }
+    }
+
+    const preview = $("imagePreview");
+    const previewImage = $("previewImage");
+    let previewTriggers = [];
+    let previewIndex = -1;
+
+    function openPreviewAt(index) {
+      if (index < 0 || index >= previewTriggers.length) return;
+      previewIndex = index;
+      const trigger = previewTriggers[index];
+      const thumbnail = trigger.querySelector("img");
+      if (!thumbnail) return;
+      previewImage.alt = thumbnail.alt || "原图";
+      previewImage.classList.remove("hidden");
+      $("previewError").classList.add("hidden");
+      $("openOriginal").href = thumbnail.src;
+      previewImage.src = thumbnail.src;
+
+      const author = trigger.dataset.author || "";
+      const note = trigger.dataset.note || "";
+      const postUrl = trigger.dataset.postUrl || "";
+      $("previewAuthor").textContent = author;
+      $("previewNote").textContent = note;
+      $("previewPostUrl").href = postUrl;
+      $("previewPostUrl").classList.toggle("hidden", !postUrl);
+      $("previewCaption").classList.toggle("hidden", !author && !note && !postUrl);
+      $("prevPreview").disabled = index <= 0;
+      $("nextPreview").disabled = index >= previewTriggers.length - 1;
+      if (!preview.open) preview.showModal();
+    }
+
+    $("mainContent").addEventListener("click", async (event) => {
+      const actionBtn = event.target.closest("button[data-action]");
+      if (actionBtn) {
+        const action = actionBtn.dataset.action;
+        const key = actionBtn.dataset.key;
+        if (!key) return;
+        actionBtn.disabled = true;
+        const oldText = actionBtn.textContent;
+        actionBtn.textContent = action === "advance" ? _t("btn_advancing") : _t("btn_working");
+        try {
+          const r = await fetch(`/api/space/projects/${encodeURIComponent(key)}/${action}`, {method: "POST"});
+          if (r.status === 401) { location.reload(); return; }
+          routeState.overviewData = null;
+          if (routeState.route === "search") await loadSearchPage();
+          else await loadProjectsPage();
+        } catch {
+          actionBtn.textContent = oldText;
+          actionBtn.disabled = false;
+        }
+        return;
+      }
+
+      const trigger = event.target.closest(".image-trigger");
+      if (!trigger) return;
+      const scope = trigger.closest("section") || $("mainContent");
+      previewTriggers = Array.from(scope.querySelectorAll(".image-trigger"));
+      const idx = previewTriggers.indexOf(trigger);
+      openPreviewAt(idx >= 0 ? idx : 0);
+    });
+    $("prevPreview").addEventListener("click", () => openPreviewAt(previewIndex - 1));
+    $("nextPreview").addEventListener("click", () => openPreviewAt(previewIndex + 1));
+    window.addEventListener("keydown", (event) => {
+      if (!preview.open) return;
+      if (event.key === "ArrowLeft") openPreviewAt(previewIndex - 1);
+      else if (event.key === "ArrowRight") openPreviewAt(previewIndex + 1);
+    });
+    previewImage.addEventListener("error", () => {
+      if (!preview.open) return;
+      previewImage.classList.add("hidden");
+      $("previewError").classList.remove("hidden");
+    });
+    $("closePreview").addEventListener("click", () => preview.close());
+    preview.addEventListener("click", (event) => {
+      if (event.target === preview) preview.close();
+    });
+    preview.addEventListener("close", () => {
+      if (!preview.open) previewImage.removeAttribute("src");
+    });
+
+    $("wordmarkBtn").addEventListener("click", () => {
+      if (isFullMode) return;
+      $("loginErr").textContent = "";
+      $("loginForm").reset();
+      $("loginDialog").showModal();
+      $("pwInput").focus();
+    });
+    $("closeLoginDialog").addEventListener("click", () => $("loginDialog").close());
+    $("loginForm").addEventListener("submit", login);
+    $("refreshBtn").addEventListener("click", () => {
+      routeState.overviewData = null;
+      routeState.healthChecked = false;
+      loadSpace();
+    });
+    $("logoutBtn").addEventListener("click", logout);
+    $("pwBtn").addEventListener("click", () => {
+      $("pwMsg").textContent = "";
+      $("pwForm").reset();
+      $("pwDialog").showModal();
+    });
+    $("closePwDialog").addEventListener("click", () => $("pwDialog").close());
+    $("pwForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      $("pwMsg").textContent = "";
+      $("savePwBtn").disabled = true;
+      try {
+        const r = await fetch("/api/auth/change-password", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            current_password: $("oldPwInput").value,
+            new_password: $("newPwInput").value,
+          }),
+        });
+        const data = await r.json();
+        if (!r.ok || !data.ok) {
+          $("pwMsg").textContent = data.error || _t("err_save_pw");
+          return;
+        }
+        $("pwDialog").close();
+        location.reload();
+      } catch {
+        $("pwMsg").textContent = _t("err_network");
+      } finally {
+        $("savePwBtn").disabled = false;
+      }
+    });
+    $("questForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      $("questMsg").textContent = "";
+      $("questSubmitBtn").disabled = true;
+      try {
+        const r = await fetch("/api/space/quests", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            title: $("questTitle").value,
+            url: $("questUrl").value,
+            goal_text: $("questGoal").value,
+          }),
+        });
+        const data = await r.json();
+        if (!r.ok || !data.ok) {
+          $("questMsg").textContent = data.error || _t("err_quest");
+          return;
+        }
+        $("questForm").reset();
+        $("questMsg").textContent = _t("msg_quest_ok");
+        routeState.overviewData = null;
+        await loadProjectsPage();
+      } catch {
+        $("questMsg").textContent = _t("err_quest");
+      } finally {
+        $("questSubmitBtn").disabled = false;
+      }
+    });
+    $("globalSearchForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const q = $("globalSearchInput").value.trim();
+      location.hash = q ? `#/search?q=${encodeURIComponent(q)}` : "#/";
+    });
+    $("gallerySearchForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      routeState.galleryQuery = $("gallerySearchInput").value.trim();
+      loadGalleryPage(false);
+    });
+    $("galleryLoadMore").addEventListener("click", () => loadGalleryPage(true));
+    $("surfLoadMore").addEventListener("click", () => loadSurfPage(true));
+    $("diaryLoadMore").addEventListener("click", () => loadDiaryPage(true));
+    window.addEventListener("hashchange", () => {
+      if (!$("mainContent").classList.contains("hidden")) loadSpace();
+    });
+    const _SPACE_THEME_KEY = "elle_theme_pref";
+    const _spaceDarkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    function _spaceCookieDomainAttr() {
+      const h = (location.hostname || "").toLowerCase();
+      return (h === "example.com" || h.endsWith(".example.com")) ? "; Domain=.example.com" : "";
+    }
+    function _readSpaceThemePref() {
+      const m = document.cookie.match(/(?:^|;\s*)elle_theme_pref=(dark|light)(?:;|$)/);
+      if (m) return m[1];
+      try { return localStorage.getItem(_SPACE_THEME_KEY) || ""; } catch (_) { return ""; }
+    }
+    function _writeSpaceThemePref(val) {
+      const dom = _spaceCookieDomainAttr();
+      if (val === "dark" || val === "light") {
+        document.cookie = `${_SPACE_THEME_KEY}=${val}; Path=/; Max-Age=31536000; SameSite=Lax${dom}`;
+        try { localStorage.setItem(_SPACE_THEME_KEY, val); } catch (_) {}
+      } else {
+        document.cookie = `${_SPACE_THEME_KEY}=; Path=/; Max-Age=0; SameSite=Lax${dom}`;
+        document.cookie = `${_SPACE_THEME_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
+        try { localStorage.removeItem(_SPACE_THEME_KEY); } catch (_) {}
+      }
+    }
+    function _applySpaceTheme() {
+      const pref = _readSpaceThemePref();
+      const sysDark = Boolean(_spaceDarkMQ && _spaceDarkMQ.matches);
+      const isDark = pref === "dark" ? true : pref === "light" ? false : sysDark;
+      if (pref) document.documentElement.dataset.theme = pref;
+      else delete document.documentElement.dataset.theme;
+      const btn = $("themeBtn");
+      if (btn) {
+        btn.innerHTML = isDark
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        btn.title = pref ? `当前手动${isDark ? "深色" : "浅色"}，点击切换` : "当前跟随系统，点击手动切换";
+      }
+    }
+    _applySpaceTheme();
+    if (_spaceDarkMQ) _spaceDarkMQ.addEventListener("change", _applySpaceTheme);
+    $("themeBtn").addEventListener("click", () => {
+      const sysDark = Boolean(_spaceDarkMQ && _spaceDarkMQ.matches);
+      const pref = _readSpaceThemePref();
+      const curDark = pref === "dark" ? true : pref === "light" ? false : sysDark;
+      const nextDark = !curDark;
+      _writeSpaceThemePref(nextDark === sysDark ? "" : (nextDark ? "dark" : "light"));
+      _applySpaceTheme();
+    });
+    const _SPACE_LANG_KEY = "elle_lang_pref";
+    const _SPACE_LANGS = new Set(["zh", "ja", "en", "fr"]);
+    const _SPACE_I18N = {
+      zh: {
+        html_lang: "zh-CN", title: "克莱尔的独立空间 · Elle Space",
+        clock_locale: "zh-CN", clock_prefix: "巴黎时间 ",
+        back_home: "← 主页", btn_refresh: "刷新", btn_pw: "改密", btn_logout: "退出",
+        space_h1: "克莱尔的独立空间", lbl_now: "此刻", lbl_state: "状态",
+        lbl_energy: "精力", lbl_cycle: "周期：", lbl_source: "来源", lbl_orig_link: "原文链接",
+        lbl_diary: "日记", lbl_daily: "日常", lbl_lifelog: "生活流水",
+        flt_all: "全部", cat_meme: "沙雕图", cat_illustration: "插画", cat_photo: "摄影", st_active: "进行中", st_exploring: "探索中", st_synthesizing: "整理中", st_completed: "已完成", st_archived: "已归档",
+        kind_aesthetic_zine: "审美志", kind_interest_quest: "探索线",
+        art_zine_issue: "审美志", art_research_note: "探索笔记", art_artist_radar: "画师雷达",
+        clues_tpl: "已收集 {n} 条线索", btn_advance: "立即推进", btn_archive: "归档",
+        empty_projects: "暂无项目", empty_notes: "暂无笔记", empty_gallery: "图廊暂无收藏", empty_diary: "暂无手账记录", empty_search: "没有找到相关内容",
+        nav_overview: "概览", nav_projects: "项目", nav_notes: "笔记", nav_gallery: "图廊", nav_surf: "足迹", nav_diary: "手账",
+        ph_global_search: "搜画师、笔记、日记…", btn_search: "搜索",
+        sec_projects: "正在推进的事", sec_notes: "审美志与探索笔记", sec_gallery: "精选收藏图廊",
+        sec_surf: "冲浪足迹与蹲坑动态", sec_search: "全站检索结果", sec_diary: "每日生活手账",
+        more_all: "查看全部 →", back_overview: "返回概览", btn_filter: "筛选", btn_load_more: "加载更多",
+        quest_hint: "丢一个想让克莱尔在后台自己去查的线索或链接",
+        ph_quest_title: "标题（可选，自动提炼）", ph_quest_url: "相关链接（可选，支持 X / B站 / 网页）",
+        ph_quest_goal: "想追踪或弄清楚的事（例如：帮我留意某个画师/活动的新动态）",
+        btn_quest_submit: "交给后台去查", ph_gallery_search: "按画师 @handle 或批注筛选图廊…",
+        loading_space: "正在加载空间…", err_load_space: "空间内容加载失败，请点击「刷新」重试。",
+        err_login: "账号或密码错误，请重试。", err_network: "暂时无法连接，请稍后重试。", err_logout: "退出失败，请重试。",
+        err_save_pw: "修改失败", err_quest: "提交失败，请重试", msg_quest_ok: "已交给后台队列，稍后会在项目与笔记里更新",
+        lbl_bedtime: "睡前惦记：", lbl_pending_login: "待登录：", empty_surf: "暂无冲浪足迹",
+        btn_advancing: "推进中…", btn_working: "处理中…",
+        dlg_login_title: "登录独立空间", ph_user: "账号", ph_pw: "输入密码", btn_cancel: "取消", btn_confirm: "确认",
+        dlg_pw_title: "修改访问密码", ph_old_pw: "当前密码", ph_new_pw: "新密码（至少 4 位）", btn_save: "保存",
+        btn_prev: "← 上一张", btn_next: "下一张 →", btn_open_orig: "打开原图", btn_close: "关闭",
+        err_preview: "图片加载失败，请尝试打开原图。", btn_view_post: "查看原帖 ↗",
+      },
+      ja: {
+        html_lang: "ja", title: "エレオノールの空間 · Elle Space",
+        clock_locale: "ja-JP", clock_prefix: "パリ時間 ",
+        back_home: "← ホーム", btn_refresh: "更新", btn_pw: "パスワード", btn_logout: "ログアウト",
+        space_h1: "エレオノールの空間", lbl_now: "いま", lbl_state: "コンディション",
+        lbl_energy: "元気", lbl_cycle: "周期：", lbl_source: "ソース", lbl_orig_link: "元の投稿",
+        lbl_diary: "日記", lbl_daily: "日常", lbl_lifelog: "ライフログ",
+        flt_all: "すべて", cat_meme: "ネタ画像", cat_illustration: "イラスト", cat_photo: "写真", st_active: "進行中", st_exploring: "調査中", st_synthesizing: "まとめ中", st_completed: "完了", st_archived: "アーカイブ",
+        kind_aesthetic_zine: "Zine", kind_interest_quest: "探索",
+        art_zine_issue: "Zine", art_research_note: "探索ノート", art_artist_radar: "絵師レーダー",
+        clues_tpl: "{n} 件の手がかり", btn_advance: "今すぐ進める", btn_archive: "アーカイブ",
+        empty_projects: "進行中の項目はありません", empty_notes: "ノートはありません", empty_gallery: "ギャラリーはまだ空です", empty_diary: "日記はまだありません", empty_search: "一致する項目がありません",
+        nav_overview: "概要", nav_projects: "進行中", nav_notes: "ノート", nav_gallery: "ギャラリー", nav_surf: "足あと", nav_diary: "日記",
+        ph_global_search: "絵師・ノート・日記を検索…", btn_search: "検索",
+        sec_projects: "進行中のこと", sec_notes: "まとめノート", sec_gallery: "お気に入りギャラリー",
+        sec_surf: "巡回の足あと", sec_search: "検索結果", sec_diary: "毎日の日記",
+        more_all: "すべて見る →", back_overview: "概要へ戻る", btn_filter: "絞り込み", btn_load_more: "もっと見る",
+        quest_hint: "バックグラウンドで調べておいてほしいリンクや話題を置いておけます",
+        ph_quest_title: "タイトル（任意）", ph_quest_url: "関連URL（任意・X / Bilibili / Web）",
+        ph_quest_goal: "追いかけてほしいことや気になるテーマ",
+        btn_quest_submit: "あとで調べてもらう", ph_gallery_search: "絵師 @handle やメモで絞り込み…",
+        loading_space: "空間を読み込んでいます…", err_load_space: "読み込みに失敗しました。「更新」を押して再試行してください。",
+        err_login: "アカウントまたはパスワードが正しくありません。", err_network: "接続できませんでした。しばらくしてからお試しください。", err_logout: "ログアウトに失敗しました。",
+        err_save_pw: "変更に失敗しました", err_quest: "送信に失敗しました", msg_quest_ok: "バックグラウンドキューに追加しました。",
+        lbl_bedtime: "寝る前のメモ：", lbl_pending_login: "未ログイン：", empty_surf: "足あとはまだありません",
+        btn_advancing: "進行中…", btn_working: "処理中…",
+        dlg_login_title: "Elle Space にログイン", ph_user: "アカウント", ph_pw: "パスワード", btn_cancel: "キャンセル", btn_confirm: "ログイン",
+        dlg_pw_title: "パスワード変更", ph_old_pw: "現在のパスワード", ph_new_pw: "新しいパスワード（4文字以上）", btn_save: "保存",
+        btn_prev: "← 前へ", btn_next: "次へ →", btn_open_orig: "元画像を開く", btn_close: "閉じる",
+        err_preview: "画像を読み込めませんでした。元画像を開いてみてください。", btn_view_post: "元の投稿を見る ↗",
+      },
+      en: {
+        html_lang: "en", title: "Claire's Space · Elle Space",
+        clock_locale: "en-US", clock_prefix: "Paris ",
+        back_home: "← Home", btn_refresh: "Refresh", btn_pw: "Password", btn_logout: "Sign out",
+        space_h1: "Claire's Space", lbl_now: "Now", lbl_state: "Status",
+        lbl_energy: "Energy", lbl_cycle: "Cycle: ", lbl_source: "Source", lbl_orig_link: "Original post",
+        lbl_diary: "Journal", lbl_daily: "Daily", lbl_lifelog: "Life Log",
+        flt_all: "All", cat_meme: "Funny Picks", cat_illustration: "Illustration", cat_photo: "Photo", st_active: "Active", st_exploring: "Exploring", st_synthesizing: "Synthesizing", st_completed: "Completed", st_archived: "Archived",
+        kind_aesthetic_zine: "Aesthetic Zine", kind_interest_quest: "Quest",
+        art_zine_issue: "Zine", art_research_note: "Research Note", art_artist_radar: "Artist Radar",
+        clues_tpl: "{n} clues collected", btn_advance: "Advance", btn_archive: "Archive",
+        empty_projects: "No projects yet", empty_notes: "No notes yet", empty_gallery: "No saved art yet", empty_diary: "No journal entries yet", empty_search: "No matching results",
+        nav_overview: "Overview", nav_projects: "Projects", nav_notes: "Notes", nav_gallery: "Gallery", nav_surf: "Footprints", nav_diary: "Journal",
+        ph_global_search: "Search artists, notes, journal…", btn_search: "Search",
+        sec_projects: "Ongoing Projects", sec_notes: "Curation & Field Notes", sec_gallery: "Curated Gallery",
+        sec_surf: "Browsing Footprints", sec_search: "Search Results", sec_diary: "Daily Journal",
+        more_all: "View all →", back_overview: "Back to overview", btn_filter: "Filter", btn_load_more: "Load more",
+        quest_hint: "Drop a lead or link for Claire to look into in the background",
+        ph_quest_title: "Title (optional)", ph_quest_url: "Link (optional, X / Bilibili / Web)",
+        ph_quest_goal: "What to look into or keep an eye on",
+        btn_quest_submit: "Queue for background", ph_gallery_search: "Filter gallery by @handle or note…",
+        loading_space: "Loading space…", err_load_space: "Failed to load space. Click Refresh to retry.",
+        err_login: "Invalid username or password.", err_network: "Connection failed. Please try again.", err_logout: "Sign out failed.",
+        err_save_pw: "Failed to update password", err_quest: "Submission failed. Please retry.", msg_quest_ok: "Queued for background exploration.",
+        lbl_bedtime: "Before bed: ", lbl_pending_login: "Pending login: ", empty_surf: "No browsing footprints yet",
+        btn_advancing: "Advancing…", btn_working: "Working…",
+        dlg_login_title: "Sign in to Elle Space", ph_user: "Username", ph_pw: "Password", btn_cancel: "Cancel", btn_confirm: "Sign in",
+        dlg_pw_title: "Change password", ph_old_pw: "Current password", ph_new_pw: "New password (min 4 chars)", btn_save: "Save",
+        btn_prev: "← Prev", btn_next: "Next →", btn_open_orig: "Open original", btn_close: "Close",
+        err_preview: "Failed to load image. Try opening the original.", btn_view_post: "View post ↗",
+      },
+      fr: {
+        html_lang: "fr", title: "L'Espace d'Claire · Elle Space",
+        clock_locale: "fr-FR", clock_prefix: "Paris ",
+        back_home: "← Accueil", btn_refresh: "Actualiser", btn_pw: "Mot de passe", btn_logout: "Quitter",
+        space_h1: "L'Espace d'Claire", lbl_now: "En ce moment", lbl_state: "État",
+        lbl_energy: "Énergie", lbl_cycle: "Cycle : ", lbl_source: "Source", lbl_orig_link: "Lien original",
+        lbl_diary: "Journal", lbl_daily: "Quotidien", lbl_lifelog: "Fil de vie",
+        flt_all: "Tout", cat_meme: "Images drôles", cat_illustration: "Illustration", cat_photo: "Photo", st_active: "En cours", st_exploring: "En exploration", st_synthesizing: "En synthèse", st_completed: "Terminé", st_archived: "Archivé",
+        kind_aesthetic_zine: "Zine", kind_interest_quest: "Piste",
+        art_zine_issue: "Zine", art_research_note: "Note de recherche", art_artist_radar: "Radar d'artistes",
+        clues_tpl: "{n} pistes recueillies", btn_advance: "Avancer", btn_archive: "Archiver",
+        empty_projects: "Aucun projet", empty_notes: "Aucune note", empty_gallery: "Galerie vide", empty_diary: "Aucune entrée", empty_search: "Aucun résultat",
+        nav_overview: "Aperçu", nav_projects: "Projets", nav_notes: "Notes", nav_gallery: "Galerie", nav_surf: "Traces", nav_diary: "Journal",
+        ph_global_search: "Chercher artistes, notes, carnet…", btn_search: "Chercher",
+        sec_projects: "Projets en cours", sec_notes: "Carnets & Notes", sec_gallery: "Galerie choisie",
+        sec_surf: "Traces de navigation", sec_search: "Résultats", sec_diary: "Journal quotidien",
+        more_all: "Tout voir →", back_overview: "Retour à l'aperçu", btn_filter: "Filtrer", btn_load_more: "Charger plus",
+        quest_hint: "Laisser un lien ou une piste à explorer en arrière-plan",
+        ph_quest_title: "Titre (facultatif)", ph_quest_url: "Lien (facultatif, X / Bilibili / Web)",
+        ph_quest_goal: "Ce que tu veux suivre ou vérifier",
+        btn_quest_submit: "Mettre en file", ph_gallery_search: "Filtrer par @handle ou note…",
+        loading_space: "Chargement de l'espace…", err_load_space: "Impossible de charger l'espace. Clique sur Actualiser.",
+        err_login: "Identifiant ou mot de passe incorrect.", err_network: "Connexion impossible. Réessaie plus tard.", err_logout: "Déconnexion échouée.",
+        err_save_pw: "Échec de la mise à jour", err_quest: "Échec de l'envoi. Réessaie.", msg_quest_ok: "Ajouté à la file d'exploration.",
+        lbl_bedtime: "Avant de dormir : ", lbl_pending_login: "Connexion requise : ", empty_surf: "Aucune trace pour le moment",
+        btn_advancing: "En cours…", btn_working: "Traitement…",
+        dlg_login_title: "Connexion à Elle Space", ph_user: "Identifiant", ph_pw: "Mot de passe", btn_cancel: "Annuler", btn_confirm: "Valider",
+        dlg_pw_title: "Changer le mot de passe", ph_old_pw: "Mot de passe actuel", ph_new_pw: "Nouveau mot de passe (4 car. min)", btn_save: "Enregistrer",
+        btn_prev: "← Précédente", btn_next: "Suivante →", btn_open_orig: "Image originale", btn_close: "Fermer",
+        err_preview: "Impossible de charger l'image. Essaie d'ouvrir l'originale.", btn_view_post: "Voir le post ↗",
+      },
+    };
+    function _detectSpaceLang() {
+      const list = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (const raw of list) {
+        const low = String(raw || "").toLowerCase();
+        if (low.startsWith("zh")) return "zh";
+        if (low.startsWith("ja")) return "ja";
+        if (low.startsWith("fr")) return "fr";
+        if (low.startsWith("en")) return "en";
+      }
+      return "en";
+    }
+    function _readSpaceLangPref() {
+      const m = document.cookie.match(/(?:^|;\s*)elle_lang_pref=(zh|ja|en|fr)(?:;|$)/);
+      if (m) return m[1];
+      try {
+        const v = localStorage.getItem(_SPACE_LANG_KEY) || "";
+        if (_SPACE_LANGS.has(v)) return v;
+      } catch (_) {}
+      return "";
+    }
+    function _writeSpaceLangPref(lang) {
+      const dom = _spaceCookieDomainAttr();
+      if (_SPACE_LANGS.has(lang)) {
+        document.cookie = `${_SPACE_LANG_KEY}=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${dom}`;
+        try { localStorage.setItem(_SPACE_LANG_KEY, lang); } catch (_) {}
+      }
+    }
+    function _applySpaceLang(lang) {
+      const eff = _SPACE_LANGS.has(lang) ? lang : "en";
+      _currentSpaceLang = eff;
+      const d = _SPACE_I18N[eff] || _SPACE_I18N.en;
+      document.documentElement.lang = d.html_lang;
+      document.title = d.title;
+      const sel = $("langSelect");
+      if (sel) sel.value = eff;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (k && d[k] != null) el.textContent = d[k];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-ph");
+        if (k && d[k] != null) el.setAttribute("placeholder", d[k]);
+      });
+      startClock();
+    }
+    _applySpaceLang(_readSpaceLangPref() || _detectSpaceLang());
+    $("langSelect").addEventListener("change", (e) => {
+      _writeSpaceLangPref(e.target.value);
+      _applySpaceLang(e.target.value);
+      routeState.overviewData = null;
+      if (!$("mainContent").classList.contains("hidden")) loadSpace();
+    });
+
+    checkSession();
+
+    (() => {
+      const ua = navigator.userAgent || "";
+      const isChromium = /Chrome|Chromium|Edg/.test(ua) && !/OPR/.test(ua);
+      const dispEl = document.getElementById("lg-disp-img");
+      if (!isChromium || !dispEl || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+      try {
+        const w = 128, h = 64, cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext("2d");
+        const img = ctx.createImageData(w, h);
+        const rim = 0.22;
+        for (let y = 0; y < h; y++) {
+          const ny = (y / (h - 1)) * 2 - 1;
+          const ay = Math.abs(ny);
+          const gy = ay > (1 - rim) ? ((ay - (1 - rim)) / rim) * Math.sign(ny) : 0;
+          for (let x = 0; x < w; x++) {
+            const nx = (x / (w - 1)) * 2 - 1;
+            const ax = Math.abs(nx);
+            const gx = ax > (1 - rim) ? ((ax - (1 - rim)) / rim) * Math.sign(nx) : 0;
+            const i = (y * w + x) * 4;
+            img.data[i] = Math.round(128 + gx * 120);
+            img.data[i + 1] = Math.round(128 + gy * 120);
+            img.data[i + 2] = 128;
+            img.data[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        dispEl.setAttribute("href", cv.toDataURL("image/png"));
+        document.documentElement.classList.add("lg-optics");
+      } catch (_) {}
+    })();
+
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let rafPending = false, lx = 0, ly = 0;
+      const updateHeroGlow = () => {
+        rafPending = false;
+        const hero = document.querySelector(".hero");
+        if (!hero) return;
+        const r = hero.getBoundingClientRect();
+        if (lx >= r.left - 80 && lx <= r.right + 80 && ly >= r.top - 80 && ly <= r.bottom + 80) {
+          hero.style.setProperty("--mx", `${(lx - r.left).toFixed(1)}px`);
+          hero.style.setProperty("--my", `${(ly - r.top).toFixed(1)}px`);
+        }
+      };
+      window.addEventListener("pointermove", (e) => {
+        lx = e.clientX; ly = e.clientY;
+        if (!rafPending) { rafPending = true; requestAnimationFrame(updateHeroGlow); }
+      }, { passive: true });
+    }
+
+    (() => {
+      const btn = document.getElementById("moreMenuBtn");
+      const menu = document.getElementById("moreMenuPopover");
+      if (!btn || !menu) return;
+      const setOpen = (open) => {
+        menu.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!menu.classList.contains("is-open"));
+      });
+      menu.addEventListener("click", (e) => {
+        if (e.target.closest("button, a")) setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (menu.classList.contains("is-open") && !menu.contains(e.target) && e.target !== btn) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.classList.contains("is-open")) setOpen(false);
+      });
+    })();
+  </script>
+</body>
+</html>
