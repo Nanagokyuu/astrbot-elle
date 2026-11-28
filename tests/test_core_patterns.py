@@ -105,3 +105,56 @@ def test_world_pulse_mood_palette() -> None:
 
     gate = should_run_life_activity(_DummyStore(), kind="social", now_ts=1795852800)
     assert gate["allow"] is True
+
+
+def test_proactive_group_paraphrase_guard_and_joke_setup() -> None:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from elle_core.proactive_compose import _fallback_proactive_text
+    from elle_core.proactive_group import evaluate_and_draft_group_join
+
+    class _GroupStore:
+        def count_proactive_kind_since(self, *, scope_key: str, item_kind: str, since_ts: int) -> int:
+            return 0
+
+        def latest_proactive_kind_ts(self, *, scope_key: str, item_kind: str) -> int:
+            return 0
+
+        def recent_surf_events(self, *, include_nsfw_private: bool = False, limit: int = 12):
+            return []
+
+        def is_image_save_surf_event(self, event) -> bool:
+            return False
+
+        def list_voice_slices(self, limit: int = 100):
+            return []
+
+    class _MockDecider:
+        def __init__(self, payload: dict):
+            self.payload = payload
+
+        def deepseek_chat(self, **kwargs):
+            return self.payload
+
+    now_ts = int(datetime(2026, 11, 28, 16, 0, tzinfo=ZoneInfo("Europe/Paris")).timestamp())
+    recent = [
+        {"ts": now_ts - 90, "sender_id": "peer_1", "label": "群友", "text": "13好压真多", "has_image": False},
+        {"ts": now_ts - 60, "sender_id": "bot", "label": "艾莉诺尔(你)", "text": "13好压的挺多的吧", "has_image": False},
+        {"ts": now_ts - 10, "sender_id": "peer_2", "label": "群友", "text": "确实不少", "has_image": False},
+    ]
+    blocked = evaluate_and_draft_group_join(
+        _GroupStore(),
+        _MockDecider({"speak": True, "text": "13好压的可太多了", "meme_query": "", "quote_idx": 0}),
+        group_scope="demo:GroupMessage:1",
+        recent_messages=recent,
+        last_bot_speak_ts=now_ts - 60,
+        now_ts=now_ts,
+    )
+    assert blocked is None
+
+    fb = _fallback_proactive_text(
+        kind="surf_tucao",
+        detail={"platform": "tieba", "summary_text": "看到一句文字游戏，说“自卑的人翻个身就变成了人的卑自（被子）”，冷得我愣了两秒。"},
+    )
+    assert "卑自（被子）" in fb

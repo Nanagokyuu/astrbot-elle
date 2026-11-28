@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Elle Space — Claire's independent space for ongoing projects, field notes, curated gallery, and daily journal." />
-  <link rel="canonical" href="https://space.example.com/" />
+  <meta name="description" content="Elle Space — Éléonore's independent space for ongoing projects, field notes, curated gallery, and daily journal." />
+  <link rel="canonical" href="https://space.mllenoir.com/" />
   <meta name="color-scheme" content="light dark" />
-  <title>克莱尔的独立空间 · Elle Space</title>
+  <title>艾莉诺尔的独立空间 · Elle Space</title>
   <style>
     @font-face {
       font-family: "Pinyon Script";
@@ -759,10 +759,10 @@
           <span class="brand-seal">É</span>
           <span class="brand-copy">
             <strong>Elle Space</strong>
-            <small>Atelier Claire · Paris 4e</small>
+            <small>Mlle Noir · Paris 4e</small>
           </span>
         </button>
-        <a class="home-back" href="https://example.com" data-i18n="back_home">← 主页</a>
+        <a class="home-back" href="https://mllenoir.com" data-i18n="back_home">← 主页</a>
       </div>
       <button id="moreMenuBtn" class="more-btn" type="button" aria-label="More options" aria-expanded="false" aria-controls="moreMenuPopover">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -795,13 +795,13 @@
           <span id="weather" class="hidden"></span>
           <span id="healthMeta" class="hidden"></span>
         </div>
-        <h1 data-i18n="space_h1">克莱尔的独立空间</h1>
-        <p class="hero-sign">Claire Moreau (Demo Persona)</p>
+        <h1 data-i18n="space_h1">艾莉诺尔的独立空间</h1>
+        <p class="hero-sign">Marie-Éléonore-Hortensia de Noirmoutier</p>
         <p id="focus" class="focus hidden"><span data-i18n="lbl_now">此刻</span><strong id="focusLabel"></strong></p>
         <p id="bodyState" class="focus hidden"><span data-i18n="lbl_state">状态</span><span id="bodyStateText"></span></p>
       </div>
       <figure class="hero-portrait">
-        <img src="/api/public/asset/portrait" alt="Claire" onerror="this.closest('figure').style.display='none'" />
+        <img src="/api/public/asset/portrait" alt="Éléonore" onerror="this.closest('figure').style.display='none'" />
         <figcaption><span>Elle Space</span><span>Paris 4e</span></figcaption>
       </figure>
     </div>
@@ -829,7 +829,7 @@
         <a id="projectsMore" class="muted" href="#/projects" data-i18n="more_all">查看全部 →</a>
       </div>
       <form id="questForm" class="quest-box hidden">
-        <div class="muted" data-i18n="quest_hint">丢一个想让克莱尔在后台自己去查的线索或链接</div>
+        <div class="muted" data-i18n="quest_hint">丢一个想让艾莉诺尔在后台自己去查的线索或链接</div>
         <div class="quest-row">
           <input id="questTitle" type="text" placeholder="标题（可选，自动提炼）" data-i18n-ph="ph_quest_title" maxlength="60" />
           <input id="questUrl" type="url" placeholder="相关链接（可选，支持 X / B站 / 网页）" data-i18n-ph="ph_quest_url" maxlength="500" />
@@ -1616,7 +1616,7 @@
     const _spaceDarkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
     function _spaceCookieDomainAttr() {
       const h = (location.hostname || "").toLowerCase();
-      return (h === "example.com" || h.endsWith(".example.com")) ? "; Domain=.example.com" : "";
+      return (h === "mllenoir.com" || h.endsWith(".mllenoir.com")) ? "; Domain=.mllenoir.com" : "";
     }
     function _readSpaceThemePref() {
       const m = document.cookie.match(/(?:^|;\s*)elle_theme_pref=(dark|light)(?:;|$)/);
@@ -1662,10 +1662,10 @@
     const _SPACE_LANGS = new Set(["zh", "ja", "en", "fr"]);
     const _SPACE_I18N = {
       zh: {
-        html_lang: "zh-CN", title: "克莱尔的独立空间 · Elle Space",
+        html_lang: "zh-CN", title: "艾莉诺尔的独立空间 · Elle Space",
         clock_locale: "zh-CN", clock_prefix: "巴黎时间 ",
         back_home: "← 主页", btn_refresh: "刷新", btn_pw: "改密", btn_logout: "退出",
-        space_h1: "克莱尔的独立空间", lbl_now: "此刻", lbl_state: "状态",
+        space_h1: "艾莉诺尔的独立空间", lbl_now: "此刻", lbl_state: "状态",
         lbl_energy: "精力", lbl_cycle: "周期：", lbl_source: "来源", lbl_orig_link: "原文链接",
         lbl_diary: "日记", lbl_daily: "日常", lbl_lifelog: "生活流水",
         flt_all: "全部", cat_meme: "沙雕图", cat_illustration: "插画", cat_photo: "摄影", st_active: "进行中", st_exploring: "探索中", st_synthesizing: "整理中", st_completed: "已完成", st_archived: "已归档",
@@ -1678,7 +1678,7 @@
         sec_projects: "正在推进的事", sec_notes: "审美志与探索笔记", sec_gallery: "精选收藏图廊",
         sec_surf: "冲浪足迹与蹲坑动态", sec_search: "全站检索结果", sec_diary: "每日生活手账",
         more_all: "查看全部 →", back_overview: "返回概览", btn_filter: "筛选", btn_load_more: "加载更多",
-        quest_hint: "丢一个想让克莱尔在后台自己去查的线索或链接",
+        quest_hint: "丢一个想让艾莉诺尔在后台自己去查的线索或链接",
         ph_quest_title: "标题（可选，自动提炼）", ph_quest_url: "相关链接（可选，支持 X / B站 / 网页）",
         ph_quest_goal: "想追踪或弄清楚的事（例如：帮我留意某个画师/活动的新动态）",
         btn_quest_submit: "交给后台去查", ph_gallery_search: "按画师 @handle 或批注筛选图廊…",
@@ -1724,10 +1724,10 @@
         err_preview: "画像を読み込めませんでした。元画像を開いてみてください。", btn_view_post: "元の投稿を見る ↗",
       },
       en: {
-        html_lang: "en", title: "Claire's Space · Elle Space",
+        html_lang: "en", title: "Éléonore's Space · Elle Space",
         clock_locale: "en-US", clock_prefix: "Paris ",
         back_home: "← Home", btn_refresh: "Refresh", btn_pw: "Password", btn_logout: "Sign out",
-        space_h1: "Claire's Space", lbl_now: "Now", lbl_state: "Status",
+        space_h1: "Éléonore's Space", lbl_now: "Now", lbl_state: "Status",
         lbl_energy: "Energy", lbl_cycle: "Cycle: ", lbl_source: "Source", lbl_orig_link: "Original post",
         lbl_diary: "Journal", lbl_daily: "Daily", lbl_lifelog: "Life Log",
         flt_all: "All", cat_meme: "Funny Picks", cat_illustration: "Illustration", cat_photo: "Photo", st_active: "Active", st_exploring: "Exploring", st_synthesizing: "Synthesizing", st_completed: "Completed", st_archived: "Archived",
@@ -1740,7 +1740,7 @@
         sec_projects: "Ongoing Projects", sec_notes: "Curation & Field Notes", sec_gallery: "Curated Gallery",
         sec_surf: "Browsing Footprints", sec_search: "Search Results", sec_diary: "Daily Journal",
         more_all: "View all →", back_overview: "Back to overview", btn_filter: "Filter", btn_load_more: "Load more",
-        quest_hint: "Drop a lead or link for Claire to look into in the background",
+        quest_hint: "Drop a lead or link for Éléonore to look into in the background",
         ph_quest_title: "Title (optional)", ph_quest_url: "Link (optional, X / Bilibili / Web)",
         ph_quest_goal: "What to look into or keep an eye on",
         btn_quest_submit: "Queue for background", ph_gallery_search: "Filter gallery by @handle or note…",
@@ -1755,10 +1755,10 @@
         err_preview: "Failed to load image. Try opening the original.", btn_view_post: "View post ↗",
       },
       fr: {
-        html_lang: "fr", title: "L'Espace d'Claire · Elle Space",
+        html_lang: "fr", title: "L'Espace d'Éléonore · Elle Space",
         clock_locale: "fr-FR", clock_prefix: "Paris ",
         back_home: "← Accueil", btn_refresh: "Actualiser", btn_pw: "Mot de passe", btn_logout: "Quitter",
-        space_h1: "L'Espace d'Claire", lbl_now: "En ce moment", lbl_state: "État",
+        space_h1: "L'Espace d'Éléonore", lbl_now: "En ce moment", lbl_state: "État",
         lbl_energy: "Énergie", lbl_cycle: "Cycle : ", lbl_source: "Source", lbl_orig_link: "Lien original",
         lbl_diary: "Journal", lbl_daily: "Quotidien", lbl_lifelog: "Fil de vie",
         flt_all: "Tout", cat_meme: "Images drôles", cat_illustration: "Illustration", cat_photo: "Photo", st_active: "En cours", st_exploring: "En exploration", st_synthesizing: "En synthèse", st_completed: "Terminé", st_archived: "Archivé",

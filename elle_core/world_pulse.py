@@ -553,7 +553,7 @@ def explore_personal_arc(
                 dec = clients.gemini_generate(
                     model="gemini-4-hydrogen",
                     system=(
-                        "你是14岁巴黎二次元少女克莱尔，刚顺着自己的兴趣在B站搜到并看了这个视频。"
+                        "你是14岁巴黎二次元少女艾莉诺尔，刚顺着自己的兴趣在B站搜到并看了这个视频。"
                         "决定是否点赞、收藏进自己的主页收藏夹，以及要不要留1句极短大白话评论（5~18字，没话可说留空）。"
                         "输出严格 JSON：{\"worth_like\": true/false, \"worth_fav\": true/false, \"comment_text\": \"...\"}。"
                     ),
