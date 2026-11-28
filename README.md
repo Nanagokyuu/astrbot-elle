@@ -3,7 +3,7 @@
 > **Marie-Éléonore-Hortensia de Noirmoutier**（艾莉诺尔 / 艾莉 / 玛丽）—— 基于 [AstrBot](https://github.com/AstrBotDevs/AstrBot) 深度定制的拟人陪伴系统。
 > **这不是一个通用聊天机器人框架，也不面向多租户开箱即用**；它只围绕单一角色（住在巴黎第四区的 14 岁少女）构建，本仓库用于公开展示她的整体系统设计、V3→V4 演进复盘与部分脱敏核心源码。
 
-- **公开主页**：[`https://mllenoir.com`](https://mllenoir.com)（Liquid Glass 公开名片、巴黎实时时钟与天气、此刻专注态、手账与画墙）
+- **公开主页**：[`https://mllenoir.com`](https://mllenoir.com)（公开名片、巴黎实时时钟与天气、此刻专注态、手账与画墙）
 - **独立数字空间**：[`https://space.mllenoir.com`](https://space.mllenoir.com)（自主探索课题、手账碎片、精选画库、日记与冲浪记录）
 
 ---
@@ -32,9 +32,9 @@
 
 | 插件 | 协议契约 | 职责 | 仓库 |
 |---|---|---|---|
-| **BubbleFlow** | `bubble-flow.v1` | 分级防抖、思考期无声抢占与历史回滚（`preempt_before_send`）、安全标点拆泡 | `astrbot_plugin_bubble_flow` |
+| **BubbleFlow** | `bubble-flow.v1` | 分级防抖、思考期无声抢占与历史回滚（`preempt_before_send`）、安全标点拆泡 | [`Nanagokyuu/astrbot_plugin_bubble_flow`](https://github.com/Nanagokyuu/astrbot_plugin_bubble_flow) |
 | **Natural Proactive** | `natural-proactive.v1` | 跨会话主动调度壳、冷却/退避、禁用 sourced 无状态兜底 | [`Nanagokyuu/astrbot_plugin_natural_proactive`](https://github.com/Nanagokyuu/astrbot_plugin_natural_proactive) |
-| **EvolveGate** | `evolve-gate.v1` | L0 有界参数自进化与回归门禁 | `astrbot_plugin_evolve_gate` |
+| **EvolveGate** | `evolve-gate.v1` | L0 有界参数自进化与回归门禁 | [`Nanagokyuu/astrbot_plugin_evolve_gate`](https://github.com/Nanagokyuu/astrbot_plugin_evolve_gate) |
 
 ---
 
@@ -66,7 +66,7 @@ flowchart TB
     end
 
     Bridge --> Core
-    UI["公开门户 (Liquid Glass)<br/>mllenoir.com · space.mllenoir.com"] -.->|"只读展示"| Core
+    UI["公开门户<br/>mllenoir.com · space.mllenoir.com"] -.->|"只读展示"| Core
 ```
 
 ### 单次入站消息处理流水线
@@ -118,7 +118,7 @@ astrbot-elle/
 │   └── ...                    # 轻量接口桩（llm / paths / retrieval / store / memes）
 ├── bridge_example/            # Bridge 核心工程范式
 │   └── bridge_patterns.py     # 跨插件动态类解析、出站锁与巴黎时间戳写回
-├── ui_showcase/               # Liquid Glass 三站前端源码（SVG 折射/色散 + 暗黑模式）
+├── ui_showcase/               # 主页 / 独立空间 / 用量面板前端源码
 │   ├── home_preview.html      # mllenoir.com 主页前端
 │   ├── space_preview.html     # space.mllenoir.com 独立空间前端
 │   └── usage_preview.html     # API 用量遥测面板前端
