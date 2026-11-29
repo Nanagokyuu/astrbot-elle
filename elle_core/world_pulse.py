@@ -269,8 +269,12 @@ def compute_mood_palette(
                 "SELECT COUNT(*) FROM safety_strikes WHERE ts >= ?",
                 (ts - 2 * 3600,),
             ).fetchone()[0]
+            recent_inbound_24h = con.execute(
+                "SELECT COUNT(*) FROM observation_inbox WHERE observed_at >= ?",
+                (ts - 24 * 3600,),
+            ).fetchone()[0]
     except Exception:
-        recent_art, recent_fun_surf, recent_dropped, recent_strike = 0, 0, 0, 0
+        recent_art, recent_fun_surf, recent_dropped, recent_strike, recent_inbound_24h = 0, 0, 0, 0, 1
 
     if recent_art > 0:
         reasons.append(("art_delight", "刚存到一张超对胃口的图，心情莫名好"))
@@ -323,8 +327,15 @@ def compute_mood_palette(
         reasons.append(("physical_up", "莫名觉得今天整个人挺轻快"))
         score += 1
 
+    # 6. Quiet social background flavor when no stronger social strike occurred
+    social_quiet = bool(recent_strike == 0 and recent_inbound_24h == 0)
+    if social_quiet and len(reasons) < 2:
+        reasons.append(("quiet_day", "这两天大家都挺安静的，刚好自己窝着听歌刷图"))
+
     picked = reasons[:2]
     factors = [k for k, _ in picked]
+    if social_quiet and "quiet_day" not in factors:
+        factors.append("quiet_day")
     summary_zh = "，".join(txt for _, txt in picked) if picked else "状态挺平静的，慢悠悠窝着"
     if score >= 2:
         tone = "upbeat"
@@ -341,6 +352,7 @@ def compute_mood_palette(
         "tone": tone,
         "score": score,
         "factors": factors,
+        "social_quiet": social_quiet,
         "summary_zh": summary_zh,
         "updated_at": ts,
     }
