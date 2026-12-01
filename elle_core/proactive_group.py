@@ -114,7 +114,7 @@ def _is_repetitive_group_reply(
                 return True
             msg_ts = int(m.get("ts") or 0)
             is_very_recent = (
-                (now_ts is not None and msg_ts > 0 and (now_ts - msg_ts) <= 180)
+                (now_ts is not None and msg_ts > 0 and (now_ts - msg_ts) <= 600)
                 or (idx >= len(bot_msgs) - 2 and (now_ts is None or msg_ts <= 0))
             )
             if is_very_recent and len(cand) >= 5 and len(prev) >= 5:

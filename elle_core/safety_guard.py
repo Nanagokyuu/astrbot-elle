@@ -239,7 +239,7 @@ def _call_judge_sync(
                 model="gemini-3.8-flash",
                 system=system,
                 user=user,
-                max_tokens=160,
+                max_tokens=512,
                 temperature=0.0,
                 thinking_level="LOW",
                 json_mode=True,
