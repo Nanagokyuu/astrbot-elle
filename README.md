@@ -1,5 +1,7 @@
 # AstrBot Elle — 艾莉诺尔（Éléonore）定制化陪伴运行时
 
+**Language**: 中文 · [English](README_EN.md)
+
 > **Marie-Éléonore Hortensia de Noirmoutier**（艾莉诺尔 / 艾莉 / 玛丽）—— 基于 [AstrBot](https://github.com/AstrBotDevs/AstrBot) 深度定制的拟人陪伴系统。
 > **这不是一个通用聊天机器人框架，也不面向多租户开箱即用**；它只围绕单一角色（住在巴黎第四区的 14 岁少女）构建，本仓库用于公开展示她的整体系统设计、V3→V4 演进复盘与部分脱敏核心源码。
 
