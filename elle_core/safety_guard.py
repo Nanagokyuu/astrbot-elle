@@ -236,7 +236,7 @@ def _call_judge_sync(
             pass
         try:
             res = clients.gemini_generate(
-                model="gemini-3.8-flash",
+                model="gemini-4-hydrogen",
                 system=system,
                 user=user,
                 max_tokens=512,

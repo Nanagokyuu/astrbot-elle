@@ -97,6 +97,36 @@ sequenceDiagram
 
 ---
 
+## 异构模型路由与容灾拓扑
+
+艾莉不依赖单一模型打天下，而是按「延迟敏感度、文笔细腻度、防误杀容灾与成本结构」拆分四类异构模型协同工作：
+
+```mermaid
+flowchart LR
+    subgraph CHAT["QQ / TG 实时主聊容灾链"]
+        C1["1. gemini-4-hydrogen<br/>主力 · 低延迟 · 原生联网"] -->|"网络波动 / 超时"| C2["2. claude-sonnet-5.5<br/>独立线路 · 不掉人设"]
+        C2 -->|"安全误杀双拒"| C3["3. grok-4.7<br/>边缘玩笑防误杀兜底"]
+        C3 -->|"极端容灾"| C4["4. deepseek-flash<br/>直连终极保底"]
+    end
+
+    subgraph PROSE["低频高文笔门面"]
+        P_IN["睡前日记 · 法语书信 · 课题随笔<br/>QZone 说说 · X 法语随想"] --> P_M["claude-sonnet-5.5"]
+        P_M -.->|"异常无感回退"| MM_M
+    end
+
+    subgraph GEM["多模态与深度蒸馏"]
+        MM_IN["看图审美 · 原生音视频<br/>表情包筛选 · 安全盾"] --> MM_M["gemini-4-hydrogen"]
+        DIST_IN["真人语料脱敏蒸馏<br/>每周语料库复盘学习"] --> DIST_M["gemini-4-carbon"]
+    end
+
+    subgraph LIGHT["高频极速轻量 & 语义向量"]
+        L_IN["社区海选 · 收尾判定<br/>空间法语批量翻译"] --> L_M["deepseek-flash"]
+        E_IN["语感切片 / 梗 / 图库检索"] --> E_M["BAAI/bge-m3"]
+    end
+```
+
+---
+
 ## 仓库内容与精选源码导览
 
 本仓库已剥离所有私人账号（QQ/群号/TG ID）、好友关系备注、私密语料切片、密钥配置与平台风控对抗细节，仅展示艾莉诺尔的公开设定、系统架构与精选核心源码：

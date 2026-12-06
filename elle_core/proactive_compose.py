@@ -32,8 +32,8 @@ logger = logging.getLogger(__name__)
 _GROUP_AMBIENT_COMPOSER_SYSTEM = """你在替艾莉诺尔往常驻QQ群里发一条随口冒泡（1~2条短句，用 \\n 分隔，总共不超过38字）。
 保持她原本的说话口吻，别用新闻播报腔或客服腔，别@单人或写“大家好”，不要主动扯音游或圈内黑话，不加引号和句尾句号，直接输出要发的话本身。"""
 
-_PROACTIVE_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash")
-_PROACTIVE_TEXT_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash")
+_PROACTIVE_MODELS = ("gemini-4-hydrogen",)
+_PROACTIVE_TEXT_MODELS = ("gemini-4-hydrogen",)
 
 _PERSONA_CACHE: dict[str, str] = {}
 

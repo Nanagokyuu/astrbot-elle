@@ -112,6 +112,34 @@ DEFAULT_MODEL_CATALOG: dict[str, dict[str, Any]] = {
             }
         ],
     },
+    "claude-sonnet-5.5": {
+        "display_name": "Claude Sonnet 5.5",
+        "provider": "Anthropic (Vercel)",
+        "billing_note": "$2.00/$10.00 per 1M tokens (cache read $0.10)",
+        "tiers": [
+            {
+                "since_ts": 0,
+                "until_ts": None,
+                "input_per_1m": 2.00,
+                "cached_per_1m": 0.10,
+                "output_per_1m": 10.00,
+            }
+        ],
+    },
+    "claude-haiku-5.5": {
+        "display_name": "Claude Haiku 5.5",
+        "provider": "Anthropic (Vercel)",
+        "billing_note": "$0.10/$0.50 per 1M tokens (cache read $0.01)",
+        "tiers": [
+            {
+                "since_ts": 0,
+                "until_ts": None,
+                "input_per_1m": 0.10,
+                "cached_per_1m": 0.01,
+                "output_per_1m": 0.50,
+            }
+        ],
+    },
     "BAAI/bge-m3": {
         "display_name": "BAAI/bge-m3 (Embedding)",
         "provider": "SiliconFlow",
@@ -139,9 +167,13 @@ def canonical_model_name(raw_model: str) -> str:
         return "BAAI/bge-m3"
     if "/" in m:
         prefix, tail = m.split("/", 1)
-        if prefix.lower() in ("gemini", "grok", "deepseek", "google", "xai", "openai"):
+        if prefix.lower() in ("gemini", "grok", "deepseek", "google", "xai", "openai", "anthropic"):
             m = tail.strip()
             low = m.lower()
+    if "claude-sonnet-5.5" in low:
+        return "claude-sonnet-5.5"
+    if "claude-haiku-5.5" in low:
+        return "claude-haiku-5.5"
     if "gemini-4-hydrogen" in low:
         return "gemini-4-hydrogen"
     if "gemini-4-carbon" in low:
