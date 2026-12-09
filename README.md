@@ -117,11 +117,13 @@ flowchart LR
     end
 
     subgraph GEM["多模态与深度蒸馏"]
-        MM_IN["看图审美 · 原生音视频<br/>表情包筛选 · 安全盾"] --> MM_M["gemini-4-hydrogen"]
+        MM_IN["看图审美 · 原生音视频<br/>表情包筛选"] --> MM_M["gemini-4-hydrogen"]
         DIST_IN["真人语料脱敏蒸馏<br/>每周语料库复盘学习"] --> DIST_M["gemini-4-carbon"]
     end
 
-    subgraph LIGHT["高频极速轻量 & 语义向量"]
+    subgraph LIGHT["语义裁判 · 高频轻量 · 语义向量"]
+        M_IN["安全盾并发语义裁判<br/>画师名与账号身份分类"] --> M_M["meta/muse-ember-1.1"]
+        M_M -.->|"异常自动回退"| MM_M
         L_IN["社区海选 · 收尾判定<br/>空间法语批量翻译"] --> L_M["deepseek-flash"]
         E_IN["语感切片 / 梗 / 图库检索"] --> E_M["BAAI/bge-m3"]
     end

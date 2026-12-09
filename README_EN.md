@@ -117,11 +117,13 @@ flowchart LR
     end
 
     subgraph GEM["Multimodal & Deep Distillation"]
-        MM_IN["Image aesthetics · Native audio/video<br/>Sticker filtering · Safety guard"] --> MM_M["gemini-4-hydrogen"]
+        MM_IN["Image aesthetics · Native audio/video<br/>Sticker filtering"] --> MM_M["gemini-4-hydrogen"]
         DIST_IN["Sanitized distillation of real-person corpus<br/>Weekly corpus review & learning"] --> DIST_M["gemini-4-carbon"]
     end
 
-    subgraph LIGHT["High-Frequency Fast Lightweight & Semantic Vectors"]
+    subgraph LIGHT["Semantic Judge · Lightweight Screening · Vectors"]
+        M_IN["Concurrent safety guard judge<br/>Artist name & account-role parsing"] --> M_M["meta/muse-ember-1.1"]
+        M_M -.->|"Seamless fallback on error"| MM_M
         L_IN["Community screening · Wrap-up detection<br/>Batch French translation for the space"] --> L_M["deepseek-flash"]
         E_IN["Tone snippet / meme / gallery retrieval"] --> E_M["BAAI/bge-m3"]
     end
