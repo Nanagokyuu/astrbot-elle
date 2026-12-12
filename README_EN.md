@@ -1,59 +1,65 @@
-# AstrBot Elle — A Customized Companion Runtime for Éléonore
+# AstrBot Elle — Custom Companion Runtime for Éléonore
 
 **Language**: [中文](README.md) · English
 
-> **Marie-Éléonore Hortensia de Noirmoutier** (Éléonore / Elle / Marie) — a human-like companion system deeply customized on top of [AstrBot](https://github.com/AstrBotDevs/AstrBot).
-> **This is not a general-purpose chatbot framework, and it is not designed to work out of the box for multiple tenants.** It is built around a single character (a 14-year-old girl living in Paris's 4th arrondissement). This repository publicly showcases her overall system design, a V3→V4 evolution retrospective, and selected sanitized core source code.
+> **Marie-Éléonore Hortensia de Noirmoutier** (Éléonore / Elle / Marie) — a bespoke anthropomorphic companion runtime built on top of [AstrBot](https://github.com/AstrBotDevs/AstrBot).
+> **This is neither a general-purpose chatbot framework nor a multi-tenant template.** It is crafted exclusively around a single character living in Paris's 4th arrondissement; this public repository shares her system architecture, postmortems from V3 through V4.5, and sanitized core modules.
 
-- **Public homepage**: [`https://mllenoir.com`](https://mllenoir.com) (public profile card, live Paris clock and weather, current focus state, journal, and art wall)
-- **Standalone digital space**: [`https://space.mllenoir.com`](https://space.mllenoir.com) (self-directed research topics, journal fragments, curated art gallery, diary, and browsing logs)
+- **Public Homepage**: [`https://mllenoir.com`](https://mllenoir.com) (live Parisian clock & weather, current focus, diary scraps, curated gallery)
+- **Digital Space**: [`https://space.mllenoir.com`](https://space.mllenoir.com) (autonomous life projects, notes, gallery, diaries, browsing journal)
+- **Studio Monograph**: [`https://mllenoir.lyraster.com`](https://mllenoir.lyraster.com)
 
 ---
 
-## Why This Customized Architecture
+## Why This Custom Architecture Exists
 
-Ordinary chatbots are often stateless Q&A shells made of "**persona prompt + chat history**". To make Éléonore feel like a person who is actually living a life, rather than a "wrapped AI", V4 is deeply customized around five core principles:
+Conventional chatbots reduce companionship to a stateless prompt plus chat history. To make Éléonore feel genuinely alive rather than a wrapped assistant, V4.5 enforces seven architectural principles:
 
-1. **Single Source of Truth**
-   - Éléonore's daily routine, five-dimensional mood, offline browsing, diary, art gallery, and unfinished topics (Open Loops) are all consolidated in a single `SQLite` state database.
-   - **No split-brain, ever**: no external scheduling plugin may fall back to stateless templates and fabricate experiences when it lacks real `elle_core` state to draw on.
-2. **A Single Living Timezone (`Europe/Paris`)**
-   - Her routine, awake proactive-messaging windows, diary dates, and personal-space clock are permanently locked to `Europe/Paris`, eliminating tonal fractures across time zones.
-3. **Traceable Time Across Turns (Timestamped Writeback)**
-   - Whenever an asynchronous or proactive message is written back into the host conversation history, it must carry a Paris timestamp (`[主动发起对话 @ 巴黎时间 MM-DD HH:MM]`, i.e. "proactive conversation @ Paris time"). This eliminates the problem of the main brain denying, hours later, something it said (Self-Denial).
-4. **Zero-Regex Heterogeneous Semantic Guard**
-   - Instead of brittle keyword-regex blocklists, it uses a dual-model heterogeneous defense: zero-overhead pass-through for minimal greetings, concurrent lightweight-model classification on inbound messages, and on-demand joint final review on outbound messages.
-5. **Green Offline Tests ≠ Human-Like in Production**
-   - Offline unit tests only verify that the pipeline doesn't error out. Real human-likeness depends on the stability of the main chat model, short-window anti-repetition in group chats, and preserving the full setup when sharing jokes or puns, rather than crushing them into "half a riddle".
+1. **True Single Source of Truth (Zero Split-Brain)**
+   - Her routine, deterministic Paris cycle clock, five-dimensional mood palette, offline browsing, artist canonical-name registry, diaries, and proactive shares live in one authoritative `SQLite` brain. Legacy third-party companion plugins were completely uninstalled to eliminate hidden dual databases and conflicting state.
+   - **No ungrounded fallback**: when an external source planner is registered, the proactive scheduler must never fall back to stateless template generation.
+2. **Single Life Timezone (`Europe/Paris`)**
+   - Wake windows, diaries, cycle clock, browsing rhythm, and public space clocks are permanently locked to `Europe/Paris`.
+3. **Timestamped Writeback & Clean Dialogue History**
+   - Every proactive message written back into host conversation history carries an explicit Paris timestamp (`[主动发起对话 @ 巴黎时间 MM-DD HH:MM]`), and trailing unanswered proactive monologues are stripped when reading recent turns—preventing both self-denial hours later and self-echoing ignored messages.
+4. **Empathy-First Two-Stage Proactive Iron Gate (Zero Template Fallback)**
+   - Private outreach strictly maintains restrained pacing (`<= 2/day` for owner/close friends, `2h` cooldown, `30m` post-chat silence, `<= 2` unanswered) and bans blind late-night tweet dumps, AI work-report broadcasts, and filler small talk.
+   - Every candidate must pass **Stage 1 (Empathy-Aware Composer — `claude-sonnet-5.5`)** with an explicit `send: false` veto right, Paris clock awareness, and real artist names, followed by **Stage 2 (Blind Cold-Reader Critic — `meta/muse-ember-1.1`, fail-closed)**, which is deliberately blinded to internal source material and inspects only what the recipient actually sees on their screen across five required boolean checks. Any rejection or error returns silence—never a robotic fallback template.
+5. **Zero-Regex Heterogeneous Semantic Safety Guard**
+   - Replaces brittle keyword blacklists with fast-path greetings + concurrent stateless semantic classification + on-demand outbound review.
+6. **Keep Labels in the Drawer (On-Demand Persona Recall)**
+   - Avoids stuffing rigid labels or sensitive age strings into every system prompt; recalls personal facts and artist pen names only when relevant, keeping everyday dialogue natural and unstrained.
+7. **Green Unit Tests ≠ Human-Grade Production Behavior**
+   - Major proactive or persona changes require live-database adversarial evaluations against real models plus post-deploy log and SQLite verification.
 
 ---
 
 ## External Plugin Ecosystem
 
-To avoid the V3-era quagmire of "17 plugins each holding their own state and trampling one another", I split generic conversation pacing, proactive scheduling, and parameter evolution into three independent open-source plugins. They cooperate with Éléonore's dedicated adapter layer (the Bridge) through versioned protocol contracts:
+To escape V3's tangle of 17 stateful plugins colliding with one another, generic conversational pacing, proactive scheduling, and bounded parameter tuning are separated into three open-source plugins connected to Elle's bridge via versioned contracts:
 
-| Plugin | Protocol Contract | Responsibility | Repository |
+| Plugin | Contract | Responsibility | Repository |
 |---|---|---|---|
-| **BubbleFlow** | `bubble-flow.v1` | Tiered debouncing, silent preemption during thinking with history rollback (`preempt_before_send`), safe punctuation-based bubble splitting | [`Nanagokyuu/astrbot_plugin_bubble_flow`](https://github.com/Nanagokyuu/astrbot_plugin_bubble_flow) |
-| **Natural Proactive** | `natural-proactive.v1` | Cross-session proactive scheduling shell, cooldown/backoff, sourced stateless fallback disabled | [`Nanagokyuu/astrbot_plugin_natural_proactive`](https://github.com/Nanagokyuu/astrbot_plugin_natural_proactive) |
-| **EvolveGate** | `evolve-gate.v1` | L0 bounded parameter self-evolution with regression gating | [`Nanagokyuu/astrbot_plugin_evolve_gate`](https://github.com/Nanagokyuu/astrbot_plugin_evolve_gate) |
+| **BubbleFlow** | `bubble-flow.v1` | Tiered private/group debounce, `preempt_before_send` draft rollback, punctuation-safe bubble splitting | [`Nanagokyuu/astrbot_plugin_bubble_flow`](https://github.com/Nanagokyuu/astrbot_plugin_bubble_flow) |
+| **Natural Proactive** | `natural-proactive.v1` | Cross-session pacing shell, cooldown/backoff, timestamp snapshots, no stateless fallback when sourced | [`Nanagokyuu/astrbot_plugin_natural_proactive`](https://github.com/Nanagokyuu/astrbot_plugin_natural_proactive) |
+| **EvolveGate** | `evolve-gate.v1` | Bounded L0 parameter evolution & offline regression gate | [`Nanagokyuu/astrbot_plugin_evolve_gate`](https://github.com/Nanagokyuu/astrbot_plugin_evolve_gate) |
 
 ---
 
-## Overall Architecture and Message Pipeline
+## Architecture & Message Pipeline
 
-### Five-Layer Collaborative Architecture
+### Five-Layer Collaborative Architecture (True Single Brain)
 
 ```mermaid
 flowchart TB
     User["IM Client (QQ / Telegram)"] <--> Adapter["Protocol Adapter (OneBot v11 / TG)"]
-    Adapter <--> Host["AstrBot Core (Main Chat Model + Fallback Routing)"]
+    Adapter <--> Host["AstrBot Core (Primary Chat Model + Fallback Chain)"]
 
-    subgraph Plugins["Independent Plugin Layer (decoupled via protocol contracts)"]
-        Bridge["Elle Bridge<br/>Sole character-context injector & sole proactive-content source"]
-        Bubble["BubbleFlow<br/>Debounce / Thinking-time preemption / Bubble splitting"]
-        Proactive["Natural Proactive<br/>Pure scheduling shell (stateless fallback disabled)"]
-        Evolve["EvolveGate<br/>Bounded parameter evolution"]
+    subgraph Plugins["External Plugins (Contract-Decoupled)"]
+        Bridge["Elle Bridge<br/>Sole Context Injector & Sole Proactive Source"]
+        Bubble["BubbleFlow<br/>Debounce / Preempt-Before-Send / Bubbles"]
+        Proactive["Natural Proactive<br/>Pacing Shell (No Stateless Fallback)"]
+        Evolve["EvolveGate<br/>Bounded Parameter Tuning"]
     end
 
     Host --> Bridge & Bubble & Proactive & Evolve
@@ -61,110 +67,55 @@ flowchart TB
     Bridge <-->|"natural-proactive.v1"| Proactive
     Bridge <-->|"evolve-gate.v1"| Evolve
 
-    subgraph Core["elle_core (Éléonore's single authoritative core)"]
-        State[("SQLite State DB<br/>Mood / Diary / Topics / Proactive shares / Safety counters")]
-        Mood["Five-dimensional mood & proactive content synthesis"]
-        Guard["Zero-regex semantic guard"]
+    subgraph Core["elle_core (Single Authoritative Brain)"]
+        State[("SQLite State Store<br/>Mood / Native Cycle Clock / Diary / Gallery / Projects / Dedup")]
+        Mood["5D Mood Engine & V4.5 Two-Stage Empathy Proactive Gate"]
+        Guard["Zero-Regex Semantic Safety Guard"]
     end
 
     Bridge --> Core
-    UI["Public Portals<br/>mllenoir.com · space.mllenoir.com"] -.->|"Read-only display"| Core
+    UI["Public Portals<br/>mllenoir.com · space.mllenoir.com"] -.->|"Read-Only"| Core
 ```
 
-### Single Inbound Message Processing Pipeline
-
-```mermaid
-sequenceDiagram
-    participant U as Friend / Group Member
-    participant E as Elle Bridge + elle_core
-    participant B as BubbleFlow
-    participant L as AstrBot + LLM
-
-    U->>E: Send message (1..N messages)
-    Note over E,B: Inbound stage: concurrent safety classification + media preprocessing → BubbleFlow debounce gateway
-    E->>B: Release into debounce/batching window
-    B-->>L: Start this turn's generation (if a new message arrives in flight, it is queued and triggers preemption)
-
-    Note over E,L: Request stage: inject relationship tier / five-dimensional mood / tone snippets / trim heavy tools
-    E->>L: Assemble context and generate draft
-    Note over E,B: Outbound stage: joint safety review → thinking-time preemption check → safe bubble splitting
-    alt New interjection received while thinking (no bubble sent yet)
-        B->>B: Preempt-Before-Send: clear output and roll back draft history
-        B->>L: Merge original turn with new message and rerun exactly one round
-    else Normal send
-        E->>B: Outbound semantic review passed
-        B->>U: Send in segments, split into bubbles at punctuation
-    end
-```
-
----
-
-## Heterogeneous Model Routing and Failover Topology
-
-Elle does not rely on a single model to do everything. Instead, four classes of heterogeneous models work together, split by "latency sensitivity, prose delicacy, false-positive failover, and cost structure":
+### Heterogeneous Model Routing & Failover
 
 ```mermaid
 flowchart LR
-    subgraph CHAT["QQ / TG Real-Time Chat Failover Chain"]
-        C1["1. gemini-4-hydrogen<br/>Primary · Low latency · Native web access"] -->|"Network jitter / timeout"| C2["2. claude-sonnet-5.5<br/>Independent route · Stays in character"]
-        C2 -->|"Double refusal from safety false positive"| C3["3. grok-4.7<br/>Fallback for edgy jokes, avoids false positives"]
-        C3 -->|"Extreme failover"| C4["4. deepseek-flash<br/>Direct-connect last resort"]
+    subgraph CHAT["Real-Time QQ / TG Failover Chain"]
+        C1["1. gemini-4-hydrogen<br/>Primary · Low Latency · Web Search"] -->|"Outage / Timeout"| C2["2. claude-sonnet-5.5<br/>Independent Route · High Fidelity"]
+        C2 -->|"Safety False-Positive"| C3["3. grok-4.7<br/>Edgy-Banter Fallback"]
+        C3 -->|"Extreme Failover"| C4["4. deepseek-flash<br/>Direct Last-Resort Fallback"]
     end
 
-    subgraph PROSE["Low-Frequency, High-Prose Showcase"]
-        P_IN["Bedtime diary · French letters · Topic essays<br/>QZone posts · French musings on X"] --> P_M["claude-sonnet-5.5"]
-        P_M -.->|"Seamless fallback on error"| MM_M
+    subgraph PROACTIVE["V4.5 Empathy-First Private Proactive Gate"]
+        PR_IN["Curated Candidate + Paris Clock + Artist Name"] --> PR_1["Stage 1: claude-sonnet-5.5<br/>4-Point Perspective Check + send:false Veto"]
+        PR_1 -->|"Draft + Attached Media Only<br/>(Source Blinded)"| PR_2["Stage 2: meta/muse-ember-1.1<br/>Blind Cold-Reader Critic (Fail-Closed)"]
+        PR_2 -->|"Any Failure / Veto"| PR_NO["Silence · Zero Template Fallback"]
     end
 
-    subgraph GEM["Multimodal & Deep Distillation"]
-        MM_IN["Image aesthetics · Native audio/video<br/>Sticker filtering"] --> MM_M["gemini-4-hydrogen"]
-        DIST_IN["Sanitized distillation of real-person corpus<br/>Weekly corpus review & learning"] --> DIST_M["gemini-4-carbon"]
+    subgraph PROSE["Low-Frequency Literary Outputs"]
+        P_IN["Nightly Diary · French Letters · Project Notes<br/>QZone · French X Musings"] --> P_M["claude-sonnet-5.5"]
+        P_M -.->|"Seamless Fallback"| MM_M
     end
 
-    subgraph LIGHT["Semantic Judge · Lightweight Screening · Vectors"]
-        M_IN["Concurrent safety guard judge<br/>Artist name & account-role parsing"] --> M_M["meta/muse-ember-1.1"]
-        M_M -.->|"Seamless fallback on error"| MM_M
-        L_IN["Community screening · Wrap-up detection<br/>Batch French translation for the space"] --> L_M["deepseek-flash"]
-        E_IN["Tone snippet / meme / gallery retrieval"] --> E_M["BAAI/bge-m3"]
+    subgraph GEM["Multimodal & Corpus Distillation"]
+        MM_IN["Illustration Vision · Native Audio/Video<br/>Meme Curation"] --> MM_M["gemini-4-hydrogen"]
+        DIST_IN["Authentic Corpus Distillation<br/>Weekly Self-Audit Review"] --> DIST_M["gemini-4-carbon"]
+    end
+
+    subgraph LIGHT["Semantic Judge · Fast Triage · Embeddings"]
+        M_IN["Concurrent Safety Judge<br/>Artist Name & Conservative Role Classifier"] --> M_M["meta/muse-ember-1.1"]
+        M_M -.->|"Auto Fallback"| MM_M
+        L_IN["Community Triage · Closing Detection<br/>Batch French Translation"] --> L_M["deepseek-flash"]
+        E_IN["Voice Slices / Memes / Gallery Search"] --> E_M["BAAI/bge-m3"]
     end
 ```
 
 ---
 
-## Repository Contents and Guide to Selected Source Code
+## Running Local Core Tests
 
-This repository has been stripped of all private accounts (QQ/group numbers/TG IDs), friend relationship notes, private corpus slices, key configurations, and platform risk-control countermeasure details. It shows only Éléonore's public persona, system architecture, and selected core source code:
-
-```text
-astrbot-elle/
-├── README.md                  # Project overview, public sites, architecture diagrams, and design philosophy
-├── docs/
-│   ├── ARCHITECTURE.md        # Three-database collaboration, single-brain state machine, hook orchestration, and four engineering red lines
-│   ├── LESSONS_FROM_V3.md     # Retrospective from V3 failures (M1–M7, split-brain, self-denial) to V4
-│   └── SAFETY_DESIGN.md       # Architecture of the zero-regex dual-model semantic guard
-├── elle_core/                 # Selected sanitized core source
-│   ├── proactive_compose.py   # Proactive bubble composition (joke setup preservation, audience tone modulation)
-│   ├── proactive_group.py     # Three-tier group-chat presence decisions and 3-minute same-stem repetition blocking
-│   ├── world_pulse.py         # Five-dimensional mood modulator (weather / browsing / daily rhythm / silence rate)
-│   ├── safety_guard.py        # Skeleton of the zero-regex dual-model concurrent safety guard
-│   ├── runtime_config.py      # SQLite hot-config table and change audit log
-│   ├── usage_pricing.py       # Multi-model token billing and budget estimation
-│   └── ...                    # Lightweight interface stubs (llm / paths / retrieval / store / memes)
-├── bridge_example/            # Core Bridge engineering patterns
-│   └── bridge_patterns.py     # Cross-plugin dynamic class resolution, outbound lock, and Paris-timestamp writeback
-├── ui_showcase/               # Frontend source for homepage / standalone space / usage dashboard
-│   ├── home_preview.html      # Frontend for the mllenoir.com homepage
-│   ├── space_preview.html     # Frontend for the space.mllenoir.com standalone space
-│   └── usage_preview.html     # Frontend for the API usage telemetry dashboard
-└── tests/                     # Standalone unit tests for selected core modules
-    └── test_core_patterns.py
-```
-
----
-
-## Running the Core Module Tests Locally
-
-The selected core source and unit tests run without real keys or a production database:
+The sanitized modules and unit tests run offline with zero API keys or production databases:
 
 ```bash
 python3 -m pytest tests/ -q
@@ -174,6 +125,6 @@ python3 -m pytest tests/ -q
 
 ## Further Reading
 
-- [Architecture and Red Lines in Detail](docs/ARCHITECTURE.md)
-- [V3 Failure Retrospective and V4 Evolution Comparison](docs/LESSONS_FROM_V3.md)
-- [Zero-Regex Semantic Guard Design](docs/SAFETY_DESIGN.md)
+- [System Architecture & Seven Redlines (ZH)](docs/ARCHITECTURE.md)
+- [Lessons from V3 & Three Production Incidents through V4.5 (ZH)](docs/LESSONS_FROM_V3.md)
+- [Zero-Regex Semantic Safety Guard Design (ZH)](docs/SAFETY_DESIGN.md)
